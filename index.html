@@ -1523,5 +1523,43 @@ body.jnext-on{padding-bottom:86px}
 })();
 </script>
 
+
+<script>
+/* ================= كلام حب عند اللمس ================= */
+(function(){
+  var d = document, reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var P = ["بحبك","انتي كل حاجة","قلبي عندك","يا حبيبتي","انتي أحلى حاجة حصلتلي",
+           "بحب ضحكتك","عيني عليكي","مش قادر أوصف","انتي بيتي","كل سنة وانتي معايا",
+           "بحبك أكتر من امبارح","انتي السبب","قلبي مطمن معاكي","يا حتة من قلبي","بحبك جداً"];
+  var CARD = ["قلبي بيقولك بحبك","الكارت ده ليكي","فيه سر جوايا ليكي","دوسي تاني 😍"];
+  var PHOTO = ["الصورة دي بتضحكني","أحلى ذكرى","بحب اللحظة دي","انتي فيها أحلى"];
+  var LETTER = ["جوابي ليكي","افتحيه على راحتك","كلام من قلبي"];
+  var last = 0, count = 0;
+  function pick(a){ return a[(Math.random() * a.length) | 0]; }
+  function pop(text, x, y, size){
+    if (reduce || count > 4) return;
+    var el = d.createElement("div");
+    el.className = "bhbk"; el.textContent = text;
+    el.style.left = x + "px"; el.style.top = y + "px";
+    el.style.transform = "translate(-50%,0)";
+    el.style.fontSize = (size || (1.15 + Math.random() * 0.55)).toFixed(2) + "rem";
+    d.body.appendChild(el); count++;
+    setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); count--; }, 2450);
+  }
+  d.addEventListener("pointerdown", function(e){
+    if (e.target.closest("input,textarea,#lightbox,#journey")) return;
+    var now = Date.now(); if (now - last < 550) return;
+    var t = e.target, pool = null;
+    if (t.closest(".heart-card")) pool = CARD;
+    else if (t.closest("#gallery img,.shot")) pool = PHOTO;
+    else if (t.closest(".env")) pool = LETTER;
+    else if (t.closest("#hearts-grid,.counter-grid,.vinyl-wrap,.secret,#stars,.stars-section,.hero")) pool = P;
+    if (!pool) return;
+    last = now;
+    pop(pick(pool), e.clientX, e.clientY - 6);
+  }, {passive:true});
+})();
+</script>
+
 </body>
 </html>
