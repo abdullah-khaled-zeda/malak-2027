@@ -446,6 +446,55 @@ body.jnext-on{padding-bottom:86px}
 .env.open .letter{transform:translateY(-52%) scale(1);opacity:1;height:96%;z-index:5;overflow:auto}
 .env.open .hint2{opacity:0}
 
+
+/* ================= رسايل ليكي ================= */
+#letters .paper{position:relative;max-width:440px;margin:0 auto;padding:26px 22px 18px;border-radius:20px;
+  background:linear-gradient(180deg,#fffdf7,#fbf0dd);color:#5a2b38;
+  box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 0 1px rgba(246,230,189,.4)}
+#letters .paper::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(162,68,94,.28);border-radius:14px;pointer-events:none}
+#letters .paper-top{text-align:center;font-size:1.5rem;margin-bottom:8px}
+#letters .paper p{font-family:"Amiri",serif;font-size:1.12rem;line-height:2.05;margin:0;text-align:center;min-height:7.4em}
+#letters .paper-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:10px}
+#letters .paper-n{font-size:.8rem;color:#a2738a}
+#letters .paper-next{font-size:.9rem;font-weight:700;color:#7d1024;border-bottom:1px solid rgba(162,68,94,.4);padding-bottom:2px}
+#letters .paper-next:active{opacity:.6}
+#env .letter .more{margin-top:10px;font-size:.8rem;color:#a1445e;border-bottom:1px solid rgba(161,68,94,.35)}
+
+
+/* ================= قصايد ================= */
+.verse{max-width:440px;margin:0 auto 18px;padding:24px 20px;border-radius:20px;text-align:center;
+  background:linear-gradient(168deg,rgba(255,255,255,.07),rgba(255,255,255,.015));
+  border:1px solid rgba(217,184,116,.26);box-shadow:0 20px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05)}
+.verse .vh{font-family:"Reem Kufi",serif;font-size:1.15rem;margin-bottom:12px;color:var(--gold-2)}
+.verse .vh::before,.verse .vh::after{content:"❦";color:var(--gold);opacity:.55;font-size:.8rem;margin:0 10px;vertical-align:middle}
+.verse p{font-family:"Amiri",serif;font-size:1.1rem;line-height:2.1;margin:0;color:#f6e6ee}
+.verse p span{display:block}
+.verse.big{margin:26px auto;border-color:rgba(217,184,116,.42);
+  background:linear-gradient(168deg,rgba(217,184,116,.10),rgba(255,255,255,.012))}
+
+
+/* ================= جرة الأسباب + افتحيها بعدين + عداد ================= */
+.jar{max-width:440px;margin:0 auto;padding:26px 20px;text-align:center;border-radius:22px;
+  background:linear-gradient(170deg,rgba(217,184,116,.12),rgba(255,255,255,.015));
+  border:1px solid rgba(217,184,116,.32);box-shadow:0 22px 44px rgba(0,0,0,.45)}
+.jar .ico2{font-size:2.2rem;margin-bottom:10px}
+.jar p{font-family:"Amiri",serif;font-size:1.15rem;line-height:2;color:#f6e6ee;margin:0 0 16px;min-height:3.2em}
+.jar button{padding:13px 26px;border-radius:999px;font-weight:700;color:#2b0f18;
+  background:linear-gradient(180deg,#f7e3ba,#d9b874 60%,#c19a54);box-shadow:0 12px 26px rgba(217,184,116,.24)}
+.ow{display:grid;gap:12px;max-width:440px;margin:0 auto}
+.ow .it{border-radius:18px;border:1px solid rgba(217,184,116,.26);overflow:hidden;
+  background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.012))}
+.ow .it>button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 18px;
+  font-size:1rem;color:var(--rose-2);text-align:right}
+.ow .it .body{max-height:0;overflow:hidden;transition:max-height .6s ease}
+.ow .it.open .body{max-height:260px}
+.ow .it .body p{margin:0;padding:0 18px 18px;font-family:"Amiri",serif;font-size:1.02rem;line-height:2;color:#e9d5dd}
+.cd{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:440px;margin:16px auto 0}
+.cd .b{text-align:center;padding:16px 6px;border-radius:18px;background:linear-gradient(170deg,rgba(255,255,255,.06),rgba(255,255,255,.012));
+  border:1px solid rgba(217,184,116,.22)}
+.cd .n{font-family:"Amiri",serif;font-size:1.7rem;color:var(--gold-2)}
+.cd .l{font-size:.72rem;color:var(--ink-mute);margin-top:6px}
+
 </style>
 </head>
 <body>
@@ -1558,6 +1607,183 @@ body.jnext-on{padding-bottom:86px}
     last = now;
     pop(pick(pool), e.clientX, e.clientY - 6);
   }, {passive:true});
+})();
+</script>
+
+
+<script>window.MNK_TXT_OK = false; /* flip to true after the user approves the letters + poems */</script>
+<script>
+/* ================= رسايل ليكي ================= */
+(function(){
+  if (window.MNK_TXT_OK !== true) return;
+  var d = document;
+  var LETTERS = ["منجايتي… أنا مش عارف أبدأ منين، بس خليني أقولك إن يومي كله بيبقى أحلى بمجرد إن اسمك يعدي في دماغي. إنتي الحاجة الحلوة اللي بتحصل من غير ما أخطط لها.", "لولو، إنتي الوحيدة اللي لما بتكلميني بنسى أنا كنت زعلان من إيه أصلًا. صوتك بيعمل فيا حاجة مش طبيعية.", "كتكوتي، أنا بحب فيكي كل حاجة صغيرة: ضحكتك اللي بتطلع من غير مقدمات، وطريقتك لما بتزعقيلي، وحتى لما بتسكتي وتسيبي الدنيا تسكت معاكي.", "ملوكتي… إنتي مش حبيبتي وبس، إنتي البيت اللي برجع له مهما كنت تعبان. وأنا عمري ما حسيت بالأمان ده مع حد قبلك.", "بطابيطوووو السكر 😍 إنتي حلوة بطريقة تخلي الواحد يفتح بقه وما يعرفش يقول إيه، وبعدين يفضل يبصلك ويقول: الحمد لله.", "أنا بحبك بطريقة مش محتاجة مناسبات. مش لازم يكون عيد ولا رأس سنة، أنا كل يوم بصحى أقول الحمد لله إني عرفتك.", "منجايتي، لو طلبوا مني أختار من أول وجديد، هختارك انتي. ولو قالولي من غير تفكير، هقول انتي وخلاص.", "إنتي اللي بتخلي الحاجات العادية تبقى ذكريات. حتى القعدة على القهوة معاكي بتفضل في دماغي أسبوع.", "لولو، وأنا معاكي الوقت بيجري. وأنا مش عايزه يوقف، أنا عايزه يفضل يجري وإحنا مع بعض.", "كتكوتي، مهما كان اليوم اللي عدى وحش، أنا بفتكر إن عندي حاجة حلوة مستنياني: إنتي.", "بحب إيدك في إيدي، وبحب إني أعرف إن فيه حد في الدنيا بيختارني كل يوم من غير ما أطلب.", "ملوكتي، أنا مش راجل بيعرف يقول كلام كتير، بس عشان خاطرك بقيت أحاول. وكل اللي عايز أقوله: انتي فارقة معايا أكتر من أي حاجة.", "بطابيطوووو، إنتي لما بتضحكي بحس إن الدنيا بتبتسم معاكي، وأنا بحب أكون واقف جنبك في اللحظة دي.", "لو الحب اختيار، أنا بختارك كل يوم. ولو هو نصيب، أنا الحمد لله إني وقعت في نصيبي.", "منجايتي، شكرًا إنك بتحملي عني، وشكرًا إنك بتستحمليني، وشكرًا إنك بتفضلي جنبي وأنا مش دايمًا سهل.", "أنا بحبك وأنا مبسوط، وبحبك وأنا زعلان، وبحبك وأنا ساكت. الحب ده مش بيتغير بتغير اليوم.", "لولو، فيكي حاجة بتهدّي قلبي. مهما كان اليوم صعب، أول ما بشوفك بحس إن الدنيا تمام.", "ملوكتي، أنا مش بعرف أقول كلام حلو في وشك، بس على الورق بقولك: إنتي أجمل حاجة في حياتي، وأنا مش بمزاجي بحبك، أنا غصب عني."];
+  var GHAZAL = ["إنتي خطر عليّا، وأنا بحب الخطر.", "لو الجمال بيتقاس، انتي وحدة القياس.", "قربك ده مش مسموح إنه يبقى بعيد عني.", "عينيك دي حاجة أنا مش مسؤول عن اللي بتعمله فيّا.", "إنتي بتلبسي أي حاجة وتبقى أحلى واحدة في المكان.", "أنا مش بحب أشوفك في صور، أنا بحب أشوفك قصادي.", "لو لمست إيدك، أنا مش هسأل تاني عن أي حاجة.", "إنتي اللي بتحرّكي فيّا حاجات مبعرفش أقولها.", "كل ما أقرّب منك، أكتشف إني كنت لسه بعيد.", "لو الشوق له صوت، كنت هتسمعيني كل يوم.", "ضحكتك دي أخطر حاجة حصلت في يومي.", "أنا لو أطول أشيلك وألف بيكي الدنيا، كنت عملتها."];
+  function pick(a){ return a[(Math.random() * a.length) | 0]; }
+
+  var sec = d.createElement("section");
+  sec.className = "wrap section"; sec.id = "letters";
+  sec.innerHTML =
+    '<h2 class="gold">رسايل ليكي</h2>' +
+    '<p class="sub">كل مرة رسالة، وكلهم ليكي انتي.</p>' +
+    '<div class="paper">' +
+      '<div class="paper-top">&#128140;</div>' +
+      '<p id="paper-text"></p>' +
+      '<div class="paper-foot"><span class="paper-n" id="paper-n"></span>' +
+      '<button class="paper-next" id="paper-next" type="button">رسالة تانية &larr;</button></div>' +
+    '</div>';
+  var anchor = d.getElementById("env-sec") || d.querySelector(".stars-section");
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+
+  var i = 0;
+  function show(n){
+    i = (n + LETTERS.length) % LETTERS.length;
+    var t = d.getElementById("paper-text"); if (t) t.textContent = LETTERS[i];
+    var c = d.getElementById("paper-n"); if (c) c.textContent = (i + 1) + " / " + LETTERS.length;
+  }
+  show(0);
+  var nx = d.getElementById("paper-next");
+  if (nx) nx.addEventListener("click", function(){
+    show(i + 1);
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch(e){} }
+  });
+
+  /* الظرف: جواب من الرسايل */
+  var envText = d.getElementById("env-text");
+  if (envText){
+    var k = (Math.random() * LETTERS.length) | 0;
+    envText.textContent = LETTERS[k];
+    var env = d.getElementById("env");
+    if (env){
+      var b = d.createElement("button");
+      b.type = "button"; b.className = "more"; b.textContent = "جواب تاني";
+      b.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        k = (k + 1 + ((Math.random() * (LETTERS.length - 1)) | 0)) % LETTERS.length;
+        envText.textContent = LETTERS[k];
+      });
+      var letter = env.querySelector(".letter");
+      if (letter) letter.appendChild(b);
+    }
+  }
+
+  /* كروت القلوب: سطر غزل مع المفاجأة */
+  d.addEventListener("click", function(e){
+    var card = e.target.closest && e.target.closest(".heart-card");
+    if (!card) return;
+    setTimeout(function(){
+      var pEl = d.getElementById("modal-p");
+      if (!pEl || pEl.dataset.gz === "1") return;
+      pEl.dataset.gz = "1";
+      var line = d.createElement("span");
+      line.style.display = "block"; line.style.marginTop = "10px"; line.style.color = "#f4c3d0";
+      line.textContent = pick(GHAZAL);
+      pEl.appendChild(line);
+    }, 40);
+  }, true);
+})();
+</script>
+
+
+<script>
+/* ================= قصايد ليكي ================= */
+(function(){
+  if (window.MNK_TXT_OK !== true) return;
+  var d = document, P = [["منجايتي", ["يا منجايتي، والقلبُ فيكِ تعوّدا", "حُبًّا يزيدُ إذا ابتعدتِ ووُجِدا", "لو كان قلبي بيتَ شعرٍ، كنتِ أنتِ", "أوّلَ بيتٍ في القصيدِ ومَقصِدا"]], ["لولو", ["لولو، ولو ناديتُ باسمكِ مرّةً", "لسمعتِ في صدري صدًى وتنهّدا", "عيناكِ بحرٌ، والغريقُ محبّةً", "لا يشتهي من ساحلِ العينِ المَدى"]], ["ملوكتي", ["ملوكتي، والودُّ بحرٌ ما نضبْ", "والشوقُ في قلبي إليكِ قد اقتربْ", "إن غبتِ لحظةً، لا يطيبُ ليَ السهرْ", "وإذا حضرتِ، فكلُّ أيامي عَجَبْ"]], ["كتكوتي", ["كتكوتي، والهمسُ منكِ حكايةٌ", "تُروى فتحلو في فمي الكلماتُ", "لو خُيِّر القلبُ المدائنَ كلَّها", "لاختار بيتًا فيه أنتِ حياةُ"]], ["بطابيطووو", ["بطابيطوو السكرُ، يا أحلى ما رأى", "قلبي، ويا أهلي ويا كلَّ الرؤى", "إن كان حبٌّ، فهو عندكِ كاملٌ", "وإذا ابتُليتُ بحبّكم، فبكم شُفى"]]];
+  function card(p, big){
+    var el = d.createElement("div");
+    el.className = "verse" + (big ? " big" : "");
+    var h = d.createElement("div"); h.className = "vh"; h.textContent = p[0];
+    var b = d.createElement("p");
+    p[1].forEach(function(line){ var sp = d.createElement("span"); sp.textContent = line; b.appendChild(sp); });
+    el.appendChild(h); el.appendChild(b);
+    return el;
+  }
+  /* قصيدة كبيرة بعد العداد */
+  var counterSec = d.querySelector("#app .counter");
+  if (counterSec && counterSec.parentNode){
+    var big = d.createElement("section");
+    big.className = "wrap"; big.appendChild(card(P[0], true));
+    counterSec.parentNode.insertBefore(big, counterSec.nextSibling);
+  }
+  /* باقي القصايد في قسم لوحدهم */
+  var sec = d.createElement("section");
+  sec.className = "wrap section"; sec.id = "poems";
+  var h2 = d.createElement("h2"); h2.className = "gold"; h2.textContent = "قصايد ليكي";
+  var sub = d.createElement("p"); sub.className = "sub"; sub.textContent = "كل قصيدة فيها اسم من أسمائك.";
+  sec.appendChild(h2); sec.appendChild(sub);
+  P.slice(1).forEach(function(p){ sec.appendChild(card(p, false)); });
+  var anchor = d.getElementById("letters") || d.getElementById("env-sec");
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+})();
+</script>
+
+
+<script>
+/* ================= جرة الأسباب + افتحيها بعدين + عداد ================= */
+(function(){
+  var d = document;
+  var R = ["عشان ضحكتك", "عشان بتسمعيني", "عشان بتفتكري التفاصيل", "عشان بتبقي جنبي وأنا مش سهل", "عشان صوتك بيهدّيني", "عشان عينيك", "عشان بتحبيني من غير شروط", "عشان بتزعقيلي وبعدين تضحكي", "عشان بتفتكري مواعيدي", "عشان بتخافي عليّا", "عشان بتشجعيني", "عشان انتي بيتي", "عشان بتقولي الحقيقة حتى لو وجعت", "عشان بتختاريني كل يوم", "عشان انتي منجايتي", "عشان انتي انتي"], OW = [["لما تكوني زعلانة", "لو زعلانة مني، افتكري إن أكتر واحد بيحبك هو اللي بيزعلك. أنا عمري ما هسيبك زعلانة، كلميني وأنا هصلّح."], ["لما تشتاقيلي", "لو وحشتك، أنا كمان وحشتني. اقفلي عينك وحطي إيدك على قلبك، أنا هناك."], ["لما تحتاجي حضن", "الحضن ده مش موجود في الصفحه، بس محجوز ليكي في أي وقت. تعالي وخديه."]];
+
+  /* --- إطار رأس السنة في الافتتاحية --- */
+  var tag = d.querySelector("#app .hero .tag");
+  if (tag) tag.textContent = "كل سنة وانتي طيبة… وأنا معاكي في ٢٠٢٧";
+  var jsub = d.querySelector("#journey .jstep[data-s='1'] .sub");
+  if (jsub) jsub.textContent = "أول سنة جديدة وإحنا مع بعض… ودي حاجة صغيرة على قد اللي جوايا.";
+
+  /* --- جرة الأسباب --- */
+  var sec = d.createElement("section");
+  sec.className = "wrap section";
+  sec.innerHTML = '<h2 class="gold">جرة الأسباب</h2><p class="sub">كل مرة اسحبي سبب من الجرة.</p>' +
+    '<div class="jar"><div class="ico2">&#127890;</div><p id="jar-txt">دوسي على الزرار واطلعي سبب من الجرة…</p>' +
+    '<button type="button" id="jar-btn">سبب جديد</button></div>';
+  var anchor = d.getElementById("letters") || d.getElementById("env-sec");
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+  var ji = -1;
+  var jb = d.getElementById("jar-btn");
+  if (jb) jb.addEventListener("click", function(){
+    ji = (ji + 1) % R.length;
+    var t = d.getElementById("jar-txt");
+    if (t) t.textContent = R[ji];
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch(e){} }
+  });
+
+  /* --- افتحيها بعدين --- */
+  var sec2 = d.createElement("section");
+  sec2.className = "wrap section"; sec2.id = "openwhen";
+  var h = '<h2 class="gold">افتحيها بعدين</h2><p class="sub">كل واحد لوقت معين.</p><div class="ow">';
+  OW.forEach(function(o){
+    h += '<div class="it"><button type="button"><span>' + o[0] + '</span><span>&#128233;</span></button>' +
+         '<div class="body"><p>' + o[1] + '</p></div></div>';
+  });
+  h += '</div>';
+  sec2.innerHTML = h;
+  var a2 = d.getElementById("poems") || d.getElementById("letters");
+  if (a2 && a2.parentNode) a2.parentNode.insertBefore(sec2, a2.nextSibling);
+  [].forEach.call(sec2.querySelectorAll(".it>button"), function(b){
+    b.addEventListener("click", function(){ b.parentNode.classList.toggle("open"); });
+  });
+
+  /* --- عداد للي جاي: ٢٧ فبراير ٢٠٢٧ --- */
+  var sec3 = d.createElement("section");
+  sec3.className = "wrap section"; sec3.id = "nextcd";
+  sec3.innerHTML = '<h2 class="gold">فاضل على عيدنا الجاي</h2><p class="sub">٢٧ فبراير ٢٠٢٧</p>' +
+    '<div class="cd"><div class="b"><div class="n" id="cd-d">٠</div><div class="l">يوم</div></div>' +
+    '<div class="b"><div class="n" id="cd-h">٠</div><div class="l">ساعة</div></div>' +
+    '<div class="b"><div class="n" id="cd-m">٠</div><div class="l">دقيقة</div></div></div>';
+  var a3 = d.getElementById("openwhen");
+  if (a3 && a3.parentNode) a3.parentNode.insertBefore(sec3, a3.nextSibling);
+  function ar2(n){ return String(n).replace(/[0-9]/g, function(x){ return "٠١٢٣٤٥٦٧٨٩"[+x]; }); }
+  function tick(){
+    var target = new Date(2027, 1, 27, 0, 0, 0).getTime();
+    var diff = Math.max(0, target - Date.now());
+    var dd = Math.floor(diff / 86400000), hh = Math.floor(diff / 3600000) % 24, mm = Math.floor(diff / 60000) % 60;
+    var e1 = d.getElementById("cd-d"), e2 = d.getElementById("cd-h"), e3 = d.getElementById("cd-m");
+    if (e1) e1.textContent = ar2(dd);
+    if (e2) e2.textContent = ar2(hh);
+    if (e3) e3.textContent = ar2(mm);
+  }
+  tick(); setInterval(tick, 30000);
 })();
 </script>
 
