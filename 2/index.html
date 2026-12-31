@@ -290,6 +290,20 @@ footer .hrt{color:var(--coral);font-size:1rem}
 </style>
 </head>
 <style>
+
+.art-card{position:relative;border-radius:6px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:#fff;margin-top:6px}
+.art-card svg{display:block;width:100%;height:auto}
+.art-cap{padding:14px 16px 16px;background:var(--card)}
+.art-cap p{margin:0;font-family:"Aref Ruqaa",serif;font-size:.98rem;line-height:1.95;color:var(--ink-2)}
+.art-dark .art-cap{background:#241320}
+.art-dark .art-cap p{color:#f0dcc9}
+.float-a{animation:floatA 9s ease-in-out infinite}
+@keyframes floatA{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.glow-pulse{animation:glowPulse 3.4s ease-in-out infinite;transform-origin:200px 118px}
+@keyframes glowPulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.9;transform:scale(1.06)}}
+.twinkle{animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+
 /* ================= v2: chapters, hearts bar, extras ================= */
 html{scroll-snap-type:y proximity}
 body{overflow-x:hidden}
@@ -426,6 +440,37 @@ body{overflow-x:hidden}
           <p class="sig">— عبدالله</p>
         </div>
         <div class="env-hint" id="env-hint"><b></b> دوسي على الظرف</div>
+      </div>
+      <div class="sec-head" style="margin-top:26px"><span class="sec-no">٠١</span><h2 class="sec-title">صباحك</h2></div>
+      <p class="sec-sub">المنطاد ده طالع النهاردة عشانك.</p>
+      <div class="art-card">
+        <svg viewBox="0 0 400 270" role="img" aria-label="منطاد في الشروق">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde3cd"/><stop offset="45%" stop-color="#f7c6a8"/><stop offset="100%" stop-color="#e9a98f"/></linearGradient>
+            <radialGradient id="sunG" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff6e2"/><stop offset="55%" stop-color="#ffd79a" stop-opacity=".85"/><stop offset="100%" stop-color="#ffb877" stop-opacity="0"/></radialGradient>
+            <linearGradient id="balG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#d1603f"/><stop offset="50%" stop-color="#b8462f"/><stop offset="100%" stop-color="#7c3a52"/></linearGradient>
+            <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c8b79a"/><stop offset="100%" stop-color="#a9967a"/></linearGradient>
+            <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b6ab92"/><stop offset="100%" stop-color="#8e8570"/></linearGradient>
+          </defs>
+          <rect width="400" height="270" fill="url(#skyG)"/>
+          <circle cx="292" cy="86" r="86" fill="url(#sunG)"/>
+          <circle cx="292" cy="86" r="26" fill="#fff3dc" opacity=".95"/>
+          <g opacity=".5" fill="#fff8ee"><ellipse cx="90" cy="58" rx="34" ry="11"/><ellipse cx="118" cy="52" rx="22" ry="8"/><ellipse cx="240" cy="34" rx="26" ry="8" opacity=".7"/><ellipse cx="330" cy="150" rx="30" ry="9" opacity=".6"/></g>
+          <path d="M0 214 Q 90 186 190 212 T 400 200 L400 270 L0 270 Z" fill="url(#hill1)" opacity=".95"/>
+          <path d="M0 240 Q 120 214 232 238 T 400 232 L400 270 L0 270 Z" fill="url(#hill2)"/>
+          <g class="float-a">
+            <path d="M150 40 C 186 40 208 70 208 100 C 208 130 178 152 150 168 C 122 152 92 130 92 100 C 92 70 114 40 150 40 Z" fill="url(#balG)"/>
+            <path d="M150 40 C 162 70 162 140 150 168 C 138 140 138 70 150 40 Z" fill="#f4c9a8" opacity=".55"/>
+            <path d="M118 60 C 108 84 110 126 124 152" stroke="#f4c9a8" stroke-width="2" fill="none" opacity=".45"/>
+            <path d="M182 60 C 192 84 190 126 176 152" stroke="#f4c9a8" stroke-width="2" fill="none" opacity=".45"/>
+            <path d="M138 170 L140 186 M162 170 L160 186" stroke="#7a5636" stroke-width="1.6"/>
+            <rect x="136" y="184" width="28" height="18" rx="3" fill="#8a5c34"/>
+            <rect x="136" y="184" width="28" height="5" rx="2" fill="#a9754a"/>
+            <circle cx="150" cy="196" r="3" fill="#ffd79a" opacity=".9"/>
+          </g>
+          <g fill="#7c3a52" opacity=".55"><path d="M52 92 q6 -6 12 0 q-6 4 -12 0"/><path d="M70 82 q5 -5 10 0 q-5 4 -10 0"/></g>
+        </svg>
+        <div class="art-cap"><p>لو الصبح ليه لون، يبقى اللون اللي إنتي بتصحي بيه. وأنا ببدأ يومي من هناك.</p></div>
       </div>
     </div>
   </section>
@@ -567,7 +612,34 @@ body{overflow-x:hidden}
         <p id="ask-done">كنت عارف ❤</p>
       </div>
 
-      <div class="sec-head" style="margin-top:26px"><span class="sec-no">١١</span><h2 class="sec-title">آخر صفحة</h2></div>
+      <div class="sec-head" style="margin-top:26px"><span class="sec-no">١١</span><h2 class="sec-title">قلبي</h2></div>
+      <p class="sec-sub">قلب واحد، وباب واحد، ومفتاحه معاكي.</p>
+      <div class="art-card art-dark">
+        <svg viewBox="0 0 400 280" role="img" aria-label="قلب متوهج مع ورد">
+          <defs>
+            <radialGradient id="bgH" cx="50%" cy="38%" r="70%"><stop offset="0%" stop-color="#4a2033"/><stop offset="60%" stop-color="#2c1421"/><stop offset="100%" stop-color="#180b12"/></radialGradient>
+            <radialGradient id="glowH" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff8a63" stop-opacity=".85"/><stop offset="60%" stop-color="#e0603f" stop-opacity=".35"/><stop offset="100%" stop-color="#d1603f" stop-opacity="0"/></radialGradient>
+            <linearGradient id="heartG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff9d7a"/><stop offset="55%" stop-color="#e2694a"/><stop offset="100%" stop-color="#a83b4d"/></linearGradient>
+            <linearGradient id="roseG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#c94a58"/><stop offset="100%" stop-color="#7a2436"/></linearGradient>
+          </defs>
+          <rect width="400" height="280" fill="url(#bgH)"/>
+          <g class="glow-pulse"><circle cx="200" cy="118" r="112" fill="url(#glowH)"/></g>
+          <g class="float-a">
+            <path d="M200 196 C 150 160 108 128 108 92 C 108 66 128 48 152 48 C 172 48 188 60 200 76 C 212 60 228 48 248 48 C 272 48 292 66 292 92 C 292 128 250 160 200 196 Z" fill="url(#heartG)"/>
+            <path d="M200 196 C 150 160 108 128 108 92 C 108 66 128 48 152 48 C 172 48 188 60 200 76 C 212 60 228 48 248 48 C 272 48 292 66 292 92 C 292 128 250 160 200 196 Z" fill="none" stroke="#ffd9c2" stroke-width="1.2" opacity=".55"/>
+            <ellipse cx="170" cy="82" rx="16" ry="10" fill="#fff2e4" opacity=".35" transform="rotate(-24 170 82)"/>
+          </g>
+          <ellipse cx="200" cy="232" rx="96" ry="18" fill="#12070d" opacity=".55"/>
+          <path d="M158 238 q-16 -22 4 -32 q14 -7 20 8 q6 15 -10 24 q-8 4 -14 0" fill="url(#roseG)"/>
+          <path d="M200 244 q-20 -26 2 -38 q18 -9 26 10 q7 17 -12 28 q-10 5 -16 0" fill="url(#roseG)"/>
+          <path d="M240 238 q-14 -22 4 -31 q13 -6 19 8 q5 14 -9 23 q-8 4 -14 0" fill="url(#roseG)"/>
+          <g fill="#5d7a4e"><path d="M182 240 q-14 4 -22 -4 q14 -6 22 4"/><path d="M220 244 q16 2 24 -6 q-16 -6 -24 6"/></g>
+          <g fill="#ffd9c2"><circle class="twinkle" cx="88" cy="70" r="2.2"/><circle class="twinkle" cx="316" cy="96" r="1.8" style="animation-delay:1.2s"/><circle class="twinkle" cx="300" cy="40" r="1.5" style="animation-delay:2.1s"/><circle class="twinkle" cx="70" cy="150" r="1.6" style="animation-delay:.6s"/></g>
+        </svg>
+        <div class="art-cap"><p>مش محتاج مناسبة أقولك إني بحبك. القلب شغال على طول، والورد مش محتاج يوم معين.</p></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:26px"><span class="sec-no">١٢</span><h2 class="sec-title">آخر صفحة</h2></div>
       <div class="final">
         <p>ملك،</p>
         <p>مش عارف السنة الجديدة فيها إيه، ومش عايز أعرف. عايز أعرف حاجة واحدة بس: إنك تكوني جنبي وأنا بكتب السطور دي.</p>
