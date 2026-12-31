@@ -234,6 +234,75 @@ footer .sig{font-family:"Amiri",serif;font-size:1rem;color:var(--gold);opacity:.
   .counter-grid .num{font-size:1.5rem}
   .hearts-grid{grid-template-columns:repeat(3,1fr)}
 }
+
+/* ================= bigger on mobile (تكبير الصفحه) ================= */
+html{font-size:18px}
+.wrap{max-width:620px;padding:0 10px}
+.section{padding:58px 0 10px}
+.section h2{font-size:2rem;margin-bottom:8px}
+.section p.sub{font-size:.98rem;max-width:420px;margin-bottom:26px}
+.eyebrow{font-size:.82rem}
+.hero{padding:62px 0 8px}
+.hero h1{font-size:clamp(3.1rem,15vw,4.6rem)}
+.hero .tag{font-size:1.1rem}
+.hero .since{font-size:.9rem}
+.hero .msgline{max-width:420px;font-size:1.02rem;min-height:3.8em}
+.counter-grid{gap:10px}
+.counter-grid .cell{padding:17px 4px 13px;border-radius:20px}
+.counter-grid .num{font-size:2.05rem}
+.counter-grid .lbl{font-size:.8rem;margin-top:8px}
+.counter-note{font-size:.85rem}
+.hearts-grid{gap:8px}
+.heart-card .ico{font-size:1.45rem;margin-bottom:8px}
+.heart-card .ttl{font-size:1.3rem}
+.gallery{gap:32px}
+.shot .frame{padding:8px;border-radius:20px}
+.shot .frame img{border-radius:14px}
+.shot figcaption{margin:14px 4px 0;font-size:1rem;line-height:1.9}
+.disc-wrap{width:min(80vw,300px)}
+.vinyl-wrap{padding:38px 16px 30px;gap:20px}
+.player-bar{max-width:100%}
+.play-btn{width:60px;height:60px;flex:0 0 60px}
+.play-btn svg{width:24px;height:24px}
+.track .name{font-size:.92rem;margin-bottom:9px}
+.track .bar{height:6px}
+.secret-btn{padding:40px 20px;gap:14px}
+.seal{width:74px;height:74px;font-size:1.7rem}
+.secret-btn .t{font-size:1.45rem}
+.secret-btn .h{font-size:.88rem}
+.secret-body .in{padding:0 20px 32px}
+.secret-body p{font-size:1.2rem;line-height:2.05}
+.stars-cap .ny{font-size:3.1rem}
+.stars-cap .y{font-size:3.7rem}
+.stars-cap .wish{font-size:1rem}
+.replay{font-size:.9rem}
+footer{font-size:.84rem;padding:44px 16px 24px}
+footer .sig{font-size:1.15rem}
+.note{font-size:.95rem}
+#modal{padding:18px}
+#modal .box{max-width:420px;padding:36px 24px}
+#modal .box .ico{font-size:2.1rem}
+#modal .box h3{font-size:1.5rem}
+#modal .box p{font-size:1.05rem;line-height:2.05}
+#modal .box .close{font-size:.92rem;margin-top:22px}
+#lightbox .cap{font-size:1rem;bottom:30px}
+.gate-card{max-width:400px;padding:44px 22px 32px}
+.gate-card h1{font-size:clamp(2.2rem,11vw,2.7rem)}
+.gate-card .lede{font-size:1.02rem}
+.field input{padding:17px 18px;font-size:1.08rem;border-radius:18px}
+.btn{padding:17px 18px;font-size:1.1rem;border-radius:18px}
+.gate-hint{font-size:.8rem}
+.gate-err{font-size:.9rem}
+.gate-heart{width:66px;height:66px;margin-bottom:20px}
+.gate-heart svg{width:30px;height:30px}
+@media (min-width:520px){
+  html{font-size:18px}
+  .hero h1{font-size:4.6rem}
+  .counter-grid .num{font-size:1.9rem}
+  .hearts-grid{grid-template-columns:repeat(3,1fr);gap:10px}
+  .heart-card .ttl{font-size:1.3rem}
+}
+
 @media (prefers-reduced-motion:reduce){
   #hearts{display:none}
   .disc{animation:none}
