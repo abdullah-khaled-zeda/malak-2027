@@ -380,6 +380,41 @@ body{-webkit-tap-highlight-color:transparent}
   .js-rv [data-rv]{opacity:1;transform:none;transition:none}
 }
 
+
+/* ================= رحلة + بحبك + ورود ================= */
+#journey{position:fixed;inset:0;z-index:38;display:grid;place-items:center;padding:26px;
+  background:radial-gradient(120% 80% at 50% 0%,#3d1020 0%,rgba(20,6,14,.97) 60%,#0a0308 100%);
+  opacity:1;transition:opacity .7s ease}
+#journey.out{opacity:0;pointer-events:none}
+#journey[hidden]{display:none}
+#journey .jbox{max-width:420px;width:100%;text-align:center}
+#journey .jstep{display:none;animation:jIn .7s cubic-bezier(.2,.7,.2,1)}
+#journey .jstep.on{display:block}
+@keyframes jIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#journey .big{font-family:"Reem Kufi","Amiri",serif;font-size:clamp(3rem,17vw,5rem);line-height:1.15;
+  background:linear-gradient(180deg,#fdf1d4,#d9b874 55%,#a97f3d);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 8px 26px rgba(217,184,116,.22))}
+#journey .sub{color:var(--rose-2);font-size:1.05rem;line-height:2;margin:14px 0 26px}
+#journey .jbtn{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:999px;font-size:1.08rem;font-weight:700;
+  color:#2b0f18;background:linear-gradient(180deg,#f7e3ba,#d9b874 60%,#c19a54);
+  box-shadow:0 16px 34px rgba(217,184,116,.28),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .18s}
+#journey .jbtn:active{transform:scale(.97)}
+#journey .dots{display:flex;gap:8px;justify-content:center;margin-top:24px}
+#journey .dots i{width:7px;height:7px;border-radius:50%;background:rgba(246,230,189,.28)}
+#journey .dots i.on{background:var(--gold)}
+.bhbk{position:fixed;pointer-events:none;z-index:7;font-family:"Reem Kufi",serif;font-weight:600;
+  color:#f4c3d0;text-shadow:0 0 22px rgba(231,155,176,.55);white-space:nowrap;
+  animation:bhbkUp 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes bhbkUp{0%{opacity:0;transform:translate(-50%,10px) scale(.65)}18%{opacity:1;transform:translate(-50%,-6px) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-120px) scale(1.12)}}
+#jnext{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:12;display:none;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:999px;font-size:.98rem;font-weight:700;color:#2b0f18;
+  background:linear-gradient(180deg,#f7e3ba,#d9b874 60%,#c19a54);
+  box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.45)}
+#jnext.on{display:inline-flex;animation:jIn .5s ease}
+#jnext:active{transform:translateX(-50%) scale(.97)}
+body.jnext-on{padding-bottom:86px}
+
 </style>
 </head>
 <body>
@@ -800,7 +835,7 @@ body{-webkit-tap-highlight-color:transparent}
     var ctx = cv.getContext("2d");
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = 0, H = 0, parts = [], running = true;
-    var COLORS = ["#e2547a", "#ff8fa3", "#d9b874", "#f4c3d0", "#b3344f"];
+    var COLORS = ["#e2547a", "#ff8fa3", "#d9b874", "#f4c3d0", "#b3344f", "#c9466a", "#f4a9bb"];
 
     function size(){
       W = cv.width = Math.floor(innerWidth * dpr);
@@ -820,7 +855,8 @@ body{-webkit-tap-highlight-color:transparent}
         vr: (Math.random() - 0.5) * 0.02,
         a: Math.random() * 0.4 + 0.25,
         c: COLORS[(Math.random() * COLORS.length) | 0],
-        ph: Math.random() * Math.PI * 2
+        ph: Math.random() * Math.PI * 2,
+        tp: Math.random() < 0.45 ? "petal" : "heart"
       };
     }
     function heart(c, p, t){
@@ -839,6 +875,18 @@ body{-webkit-tap-highlight-color:transparent}
       c.fill();
       c.restore();
     }
+    function petal(c, p, t){
+      var s = p.s;
+      c.save();
+      c.translate(p.x + Math.sin(t / 1300 + p.ph) * 18 * dpr, p.y);
+      c.rotate(p.rot);
+      c.globalAlpha = p.a * 0.95;
+      c.fillStyle = p.c;
+      c.beginPath();
+      c.ellipse(0, 0, s * 0.9, s * 0.5, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
     function loop(t){
       if (!running) return;
       ctx.clearRect(0, 0, W, H);
@@ -848,7 +896,7 @@ body{-webkit-tap-highlight-color:transparent}
         p.x += p.vx;
         p.rot += p.vr;
         if (p.y > H + p.s * 2) parts[i] = make(false);
-        heart(ctx, p, t);
+        if (p.tp === "petal") petal(ctx, p, t); else heart(ctx, p, t);
       }
       requestAnimationFrame(loop);
     }
@@ -1277,6 +1325,117 @@ body{-webkit-tap-highlight-color:transparent}
       });
     }, {passive:true});
   }
+})();
+</script>
+
+
+<script>
+/* ================= journey + بحبك ================= */
+(function(){
+  var d = document, reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var app = d.getElementById("app"), gate = d.getElementById("gate");
+
+  /* ---------- بحبك اللي بتطلع ---------- */
+  var live = 0;
+  function bhbk(x, y, size){
+    if (reduce || live > 5) return;
+    var s = d.createElement("div"); s.className = "bhbk";
+    s.textContent = "بحبك";
+    s.style.left = (x == null ? 15 + Math.random() * 70 : x) + "%";
+    s.style.top = (y == null ? 55 + Math.random() * 30 : y) + "%";
+    s.style.fontSize = (size || (1.6 + Math.random() * 1.3)).toFixed(2) + "rem";
+    d.body.appendChild(s); live++;
+    setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); live--; }, 2450);
+  }
+  var timer = null;
+  function startBhbk(){
+    if (reduce || timer) return;
+    timer = setInterval(function(){
+      if (d.hidden) return;
+      if (gate && !gate.hidden) return;
+      bhbk();
+    }, 5200);
+  }
+  d.addEventListener("pointerdown", function(e){
+    if (e.target.closest("input,textarea")) return;
+    if (Math.random() < 0.45) bhbk((e.clientX / window.innerWidth) * 100, (e.clientY / window.innerHeight) * 100 - 2, 1.5 + Math.random());
+  }, {passive:true});
+
+  /* ---------- رحلة: شاشتين وبعدها الصفحه ---------- */
+  var jr = d.createElement("div"); jr.id = "journey"; jr.hidden = true;
+  jr.innerHTML =
+    '<div class="jbox">' +
+      '<div class="jstep on" data-s="0">' +
+        '<div class="big">بحبك</div>' +
+        '<p class="sub">مش كلمة بتتقال وخلاص… دي كل حاجة.</p>' +
+        '<button class="jbtn" type="button" data-go="1">يلا بينا 💛</button>' +
+      '</div>' +
+      '<div class="jstep" data-s="1">' +
+        '<div class="big">كل سنة<br>وانتي طيبة</div>' +
+        '<p class="sub">جهزتلك حاجة صغيرة على قد اللي جوايا.</p>' +
+        '<button class="jbtn" type="button" data-go="2">افتحي هديتك 🎁</button>' +
+      '</div>' +
+      '<div class="dots"><i class="on"></i><i></i></div>' +
+    '</div>';
+  d.body.appendChild(jr);
+
+  var jnext = d.createElement("button");
+  jnext.id = "jnext"; jnext.type = "button"; jnext.innerHTML = "كمّلي <span>↓</span>";
+  d.body.appendChild(jnext);
+
+  function journeyDone(){
+    jr.classList.add("out");
+    setTimeout(function(){ jr.hidden = true; }, 720);
+    startBhbk();
+    bhbk(50, 40, 2.6);
+    jnext.classList.add("on"); d.body.classList.add("jnext-on");
+    window.scrollTo(0, 0);
+  }
+  jr.addEventListener("click", function(e){
+    var b = e.target.closest("[data-go]");
+    if (!b) return;
+    var n = +b.getAttribute("data-go");
+    if (n >= 2){ journeyDone(); return; }
+    var steps = jr.querySelectorAll(".jstep"), dots = jr.querySelectorAll(".dots i");
+    [].forEach.call(steps, function(s){ s.classList.toggle("on", +s.getAttribute("data-s") === n); });
+    [].forEach.call(dots, function(x, i){ x.classList.toggle("on", i === n); });
+    bhbk(50, 35, 2.2);
+  });
+
+  /* اظهر الرحله أول ما الصفحه تفتح */
+  var seen = false;
+  function maybeJourney(){
+    if (seen) return;
+    if (app && !app.hidden){
+      seen = true;
+      try { if (sessionStorage.getItem("mnk_j1")) { journeyDone(); return; } sessionStorage.setItem("mnk_j1", "1"); } catch(e){}
+      jr.hidden = false;
+    }
+  }
+  if (app) new MutationObserver(maybeJourney).observe(app, {attributes:true, attributeFilter:["hidden"]});
+  setTimeout(maybeJourney, 400); setTimeout(maybeJourney, 1500);
+
+  /* ---------- زرار «كمّلي» بين الأقسام ---------- */
+  var stops = [];
+  function collectStops(){
+    stops = [].slice.call(d.querySelectorAll("#app .hero, #app .counter, #app .section, #app .stars-section"));
+  }
+  collectStops();
+  jnext.addEventListener("click", function(){
+    collectStops();
+    var y = window.scrollY + window.innerHeight * 0.22, target = null;
+    for (var i = 0; i < stops.length; i++){
+      var top = stops[i].getBoundingClientRect().top + window.scrollY;
+      if (top > y + 40){ target = stops[i]; break; }
+    }
+    if (!target){
+      var last = stops[stops.length - 1];
+      if (last && last.getBoundingClientRect().top + window.scrollY > window.scrollY + 60) target = last;
+      else { window.scrollTo({top: 0, behavior: "smooth"}); jnext.innerHTML = "من الأول <span>↑</span>"; return; }
+    }
+    jnext.innerHTML = "كمّلي <span>↓</span>";
+    target.scrollIntoView({behavior: "smooth", block: "start"});
+  });
 })();
 </script>
 
