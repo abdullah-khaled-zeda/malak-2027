@@ -1775,7 +1775,7 @@ body.jnext-on{padding-bottom:86px}
   });
   h += '</div>';
   sec2.innerHTML = h;
-  var a2 = d.getElementById("poems") || d.getElementById("letters");
+  var a2 = d.getElementById("poems") || d.getElementById("letters") || d.getElementById("env-sec") || sec;
   if (a2 && a2.parentNode) a2.parentNode.insertBefore(sec2, a2.nextSibling);
   [].forEach.call(sec2.querySelectorAll(".it>button"), function(b){
     b.addEventListener("click", function(){ b.parentNode.classList.toggle("open"); });
