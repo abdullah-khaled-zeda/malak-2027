@@ -289,9 +289,89 @@ footer .hrt{color:var(--coral);font-size:1rem}
 }
 </style>
 </head>
+<style>
+/* ================= v2: chapters, hearts bar, extras ================= */
+html{scroll-snap-type:y proximity}
+body{overflow-x:hidden}
+#heartsbar{position:fixed;top:0;left:0;right:0;z-index:25;display:none;justify-content:center;gap:7px;padding:9px 12px 8px;
+  background:linear-gradient(180deg,rgba(251,246,236,.97),rgba(251,246,236,.72));border-bottom:1px solid var(--line-2);backdrop-filter:blur(8px)}
+#heartsbar.on{display:flex}
+#heartsbar .hb{width:20px;height:20px;padding:0;display:flex;align-items:center;justify-content:center;color:rgba(44,42,37,.18);font-size:.82rem;transition:color .3s, transform .3s}
+#heartsbar .hb.on{color:var(--coral);transform:scale(1.06)}
+#heartsbar .hb.cur{color:var(--plum);transform:scale(1.22)}
+#heartsbar .lbl{font-size:.62rem;color:var(--ink-3);align-self:center;margin-inline-start:6px;letter-spacing:.06em}
+.chapter{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:78px 0 64px;scroll-snap-align:start;scroll-snap-stop:normal;overflow:hidden}
+.chapter .wrap{width:100%}
+.ch-num{position:absolute;top:64px;left:50%;transform:translateX(-50%);font-family:"Kufam",sans-serif;font-size:.68rem;letter-spacing:.3em;color:var(--ink-3);opacity:.8}
+.px{position:absolute;pointer-events:none;will-change:transform;z-index:0}
+.px.h1{top:8%;right:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(209,96,63,.16),transparent 70%)}
+.px.h2{bottom:6%;left:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,82,.14),transparent 70%)}
+.px.h3{top:40%;left:6%;font-family:"Aref Ruqaa",serif;font-size:5rem;color:rgba(209,96,63,.07);line-height:1}
+.chapter > .wrap{position:relative;z-index:1}
+.cover-names{font-family:"Aref Ruqaa",serif;font-size:2.05rem;line-height:1.6;margin:0 0 4px}
+.cover-names i{font-style:normal;color:var(--coral)}
+.cover-date{font-family:"Kufam",sans-serif;font-size:.72rem;letter-spacing:.24em;color:var(--ink-3);margin:0 0 18px}
+.cover-card{background:var(--card);border:1px solid var(--line);border-radius:6px;box-shadow:var(--shadow);padding:26px 20px 22px;position:relative}
+.cover-card:before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-1.5deg);width:110px;height:24px;background:var(--tape);border-radius:2px}
+.pola-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pola-grid .pola{flex:none;width:auto;transform:none;padding:7px 7px 9px}
+.pola-grid .pola:nth-child(3n){transform:rotate(-1.2deg)}
+.pola-grid .pola:nth-child(3n+2){transform:rotate(1.1deg)}
+.pola-grid .pola .ph{aspect-ratio:1/1}
+.pola-grid .pola figcaption{font-size:.7rem;padding-top:6px}
+.more-photos{display:block;width:100%;margin-top:14px;border:1px dashed var(--line);border-radius:4px;padding:11px;font-size:.82rem;color:var(--ink-2);background:rgba(255,255,255,.6)}
+/* puzzle */
+.puzzle{margin-top:16px}
+.hseq{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.hseq button{width:54px;height:54px;border-radius:50%;background:rgba(209,96,63,.10);color:var(--coral);font-size:1.3rem;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);transition:transform .15s, background .2s, box-shadow .2s}
+.hseq button.lit{background:var(--coral);color:#fff;transform:scale(1.1);box-shadow:0 0 0 8px rgba(209,96,63,.18)}
+.hseq button:active{transform:scale(.94)}
+.pz-msg{font-size:.82rem;color:var(--ink-2);text-align:center;min-height:22px;line-height:1.8}
+.pz-msg.ok{color:var(--sage);font-weight:500}
+/* vault */
+.vault{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;box-shadow:0 6px 16px rgba(72,58,40,.06)}
+.vault h3{font-family:"Aref Ruqaa",serif;font-size:1.02rem;margin:0 0 6px}
+.vault .hint{font-size:.76rem;color:var(--ink-3);margin:0 0 12px;line-height:1.9}
+.vault .row{display:flex;gap:8px}
+.vault input{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:4px;padding:11px 12px;font-size:.95rem;text-align:center;letter-spacing:.18em;outline:none}
+.vault input:focus{border-color:var(--coral)}
+.vault button{background:var(--ink);color:var(--paper);border-radius:4px;padding:0 18px;font-size:.86rem}
+.vault .secret{display:none;margin-top:12px;font-family:"Aref Ruqaa",serif;font-size:.98rem;line-height:2;color:var(--plum);border-top:1px dashed var(--line);padding-top:12px}
+.vault .secret.show{display:block;animation:pop .5s ease}
+/* date cards */
+.dates{display:grid;gap:10px;margin-top:6px}
+.date-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px;text-align:right;box-shadow:0 5px 14px rgba(72,58,40,.05);transition:border-color .2s, background .2s}
+.date-card .ic{flex:none;width:34px;height:34px;border-radius:50%;background:rgba(124,58,82,.10);color:var(--plum);display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.date-card h4{font-family:"Aref Ruqaa",serif;font-size:.98rem;margin:0 0 3px}
+.date-card p{margin:0;font-size:.78rem;color:var(--ink-2);line-height:1.8}
+.date-card.picked{border-color:rgba(209,96,63,.55);background:#fff6ef}
+.date-card.picked .ic{background:var(--coral);color:#fff}
+/* generator */
+.gen{margin-top:14px;background:linear-gradient(170deg,#fffdf7,#f8efe0);border:1px solid var(--line);border-radius:4px;padding:20px;box-shadow:var(--shadow)}
+#gen-line{font-family:"Aref Ruqaa",serif;font-size:1.06rem;line-height:2;margin:0 0 14px;min-height:64px;transition:opacity .3s, transform .3s}
+#gen-line.out{opacity:0;transform:translateY(6px)}
+.gen button{width:100%;background:var(--plum);color:#fdf2ea;border-radius:4px;padding:12px;font-size:.9rem}
+/* confetti */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:65;display:none}
+#confetti.on{display:block}
+.saved{font-size:.76rem;color:var(--ink-3);text-align:center;margin:14px 0 0;line-height:1.9}
+@media (max-width:380px){ .chapter{padding:70px 0 54px} }
+</style>
+</head>
 <body>
 <canvas id="petals" aria-hidden="true"></canvas>
+<canvas id="confetti" aria-hidden="true"></canvas>
 <div id="bar"></div>
+<div id="heartsbar" aria-label="خريطة الفصول">
+  <button class="hb" data-ch="1" type="button" aria-label="فصل ١">♥</button>
+  <button class="hb" data-ch="2" type="button" aria-label="فصل ٢">♥</button>
+  <button class="hb" data-ch="3" type="button" aria-label="فصل ٣">♥</button>
+  <button class="hb" data-ch="4" type="button" aria-label="فصل ٤">♥</button>
+  <button class="hb" data-ch="5" type="button" aria-label="فصل ٥">♥</button>
+  <button class="hb" data-ch="6" type="button" aria-label="فصل ٦">♥</button>
+  <button class="hb" data-ch="7" type="button" aria-label="فصل ٧">♥</button>
+  <span class="lbl" id="hb-lbl">١ / ٧</span>
+</div>
 
 <!-- ================= gate ================= -->
 <div id="gate">
@@ -310,157 +390,196 @@ footer .hrt{color:var(--coral);font-size:1rem}
   </div>
 </div>
 
-<!-- ================= app ================= -->
 <main id="app" hidden>
-  <div class="topbar"><div class="in">
-    <div class="brand"><i>م</i><span>دفتر صغير<br><small>٢٠٢٧</small></span></div>
-    <div class="muted" style="font-size:.74rem">ليكي إنتي بس</div>
-  </div></div>
 
-  <!-- 01 envelope -->
-  <section id="intro" class="wrap">
-    <p class="intro-kicker">دفتر صغير · ٢٠٢٧</p>
-    <h1 class="intro-title">كل الحكاية…<br><em>إنّي بحبك</em></h1>
-    <div class="intro-photo"><img id="hero-photo" alt=""><span>أنا وإنتي</span></div>
-    <p class="intro-p">مش صفحة طويلة ولا كلام كتير. دفتر صغير فيه حاجات بحبها فيكي، وصورنا، وأغنية، وسؤال في الآخر.</p>
-    <button class="btn-main" id="intro-go" type="button">افتحي الدفتر</button>
-  </section>
-
-<section id="env" class="wrap">
-    <div class="env-wrap">
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف">
-        <div class="env-body"></div>
-        <div class="env-flap"></div>
-        <div class="env-seal">م</div>
-      </div>
-      <div class="letter" id="letter">
-        <p class="ln">ملك،</p>
-        <p class="ln">عملتلك مرة صفحة، وكل حاجة فيها كانت من قلبي. المرة دي حبيت أعمل حاجة تانية خالص، كأني بقعد جنبك وبفتح دفتر جديد وأكتب من الأول.</p>
-        <p class="ln">مفيش هنا كلام منقول. كل سطر هنا اتكتب دلوقتي، مخصوص ليكي.</p>
-        <p class="ln">خدي وقتك في الدفتر، وكلي حاجة فيه.</p>
-        <p class="sig">— عبدالله</p>
-      </div>
-      <div class="env-hint" id="env-hint"><b></b> دوسي على الظرف</div>
-    </div>
-    <div class="scroll-cue" id="cue">انزلي تحت<span></span></div>
-  </section>
-
-<section id="sec-photos" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠١</span><h2 class="sec-title">لحظاتنا</h2></div>
-    <p class="sec-sub">اسحبي بصباعك على الجنب، وكل صورة وراها كلمة.</p>
-    <div class="strip" id="strip"></div>
-    <div class="strip-nav"><span>اسحبي ←</span><span class="cnt" id="pcnt"></span></div>
-  </section>
-
-<section id="sec-reasons" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٢</span><h2 class="sec-title">أسباب بحبك</h2></div>
-    <p class="sec-sub">دوسي على أي كارت، وراه سبب من الأسباب.</p>
-    <p class="flip-count" id="flipcount"></p>
-    <div class="reasons" id="reasons"></div>
-  </section>
-
-  <section id="sec-calc" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٣</span><h2 class="sec-title">عدّاد الحب</h2></div>
-    <p class="sec-sub">اكتبي اسمك واسمي، وسيبي القلب يحسب.</p>
-    <div class="calc-card">
-      <div class="calc-in">
-        <div class="f"><label for="n1">اسمك</label><input id="n1" value="ملك" autocomplete="off"></div>
-        <div class="f"><label for="n2">اسمي</label><input id="n2" value="عبدالله" autocomplete="off"></div>
-      </div>
-      <button class="calc-go" id="calc-go" type="button">احسبي نسبة الحب</button>
-      <div class="calc-res" id="calc-res">
-        <div class="calc-pct"><span id="calc-num">0</span><small>٪</small></div>
-        <div class="calc-bar"><b id="calc-bar"></b></div>
-        <p class="calc-note" id="calc-note"></p>
+  <!-- ============ 1: cover ============ -->
+  <section class="chapter" id="ch1">
+    <div class="px h1"></div><div class="px h2"></div>
+    <div class="wrap" style="text-align:center">
+      <div class="cover-card">
+        <div class="intro-photo" style="margin-top:4px"><img id="hero-photo" alt=""><span>أنا وإنتي</span></div>
+        <p class="cover-names"><i>ملك</i> &amp; عبدالله</p>
+        <p class="cover-date">١ يناير ٢٠٢٧ · دفتر خاص</p>
+        <h1 class="intro-title" style="font-size:1.9rem">كل الحكاية…<br><em>إنّي بحبك</em></h1>
+        <p class="intro-p">سبع صفحات صغيرة. فيهم كلام، وصورنا، وألغاز صغيرة، وسؤال في الآخر.</p>
+        <button class="btn-main" id="intro-go" type="button">افتحي الدفتر</button>
+        <p class="saved" id="open-note"></p>
       </div>
     </div>
   </section>
 
-<section id="sec-count" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٤</span><h2 class="sec-title">العداد</h2></div>
-    <p class="sec-sub">من يوم ٢٧ فبراير ٢٠٢٤، أول يوم اتكلمنا فيه.</p>
-    <div class="count-card">
-      <div class="count-big"><span id="days">0</span><small>يوم وإحنا في حياة بعض</small></div>
-      <div class="count-line"><span class="beat"></span><span>وبقالنا في النهاردة</span><span class="clk" id="clock">00:00:00</span></div>
-      <p class="count-foot">والعداد مش بيقف، ولا أنا عايزه يقف.</p>
-    </div>
-  </section>
-
-<section id="sec-quotes" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٥</span><h2 class="sec-title">كلام بيتغير</h2></div>
-    <p class="sec-sub">كل شوية سطر جديد، زي ما قلبي بيقول حاجة جديدة كل يوم.</p>
-    <div class="quote-card">
-      <span class="quote-mark">”</span>
-      <p id="quote-text">…</p>
-      <div class="quote-foot">
-        <div class="dots" id="dots"></div>
-        <button class="qnext" id="qnext" type="button">سطر تاني</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="sec-small" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٦</span><h2 class="sec-title">حاجات صغيرة بحبها</h2></div>
-    <p class="sec-sub">مش المواقف الكبيرة، الحاجات الصغيرة اللي بتعمل يومي.</p>
-    <div class="small-list">
-      <div class="small-item"><div class="ic">✦</div><div><h3>مشوار قصير معاكي</h3><p>أي مشوار معاكي بيبقى أطول من وقته، وأنا مبسوط إنه بيطول.</p></div></div>
-      <div class="small-item"><div class="ic">☕</div><div><h3>قهوة على مهلنا</h3><p>فنجانين وضحكة طويلة، والدنيا كلها تستنى بره.</p></div></div>
-      <div class="small-item"><div class="ic">♪</div><div><h3>أغنيتنا</h3><p>أول ما تشتغل، أفتكرك على طول وأبتسم لوحدي.</p></div></div>
-      <div class="small-item"><div class="ic">☾</div><div><h3>سهرة وكلام</h3><p>نحكي في كل حاجة ولا حاجة، لحد ما النوم يغلبنا.</p></div></div>
-    </div>
-  </section>
-
-<section id="sec-song" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٧</span><h2 class="sec-title">الشريط</h2></div>
-    <p class="sec-sub">الأغنية اللي بتشغليها وتفكري فيكي.</p>
-    <div class="cassette">
-      <div class="cass-body">
-        <div class="cass-label">أغنيتنا · سايد أ</div>
-        <div class="cass-window">
-          <div class="reel" id="reel1"><i></i><i></i><i></i></div>
-          <div class="reel" id="reel2"><i></i><i></i><i></i></div>
+  <!-- ============ 2: letter ============ -->
+  <section class="chapter" id="ch2">
+    <div class="px h3">♥</div>
+    <div class="wrap" style="text-align:center">
+      <div class="env-wrap">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف">
+          <div class="env-body"></div>
+          <div class="env-flap"></div>
+          <div class="env-seal">م</div>
         </div>
-        <div class="cass-play">
-          <button id="play" type="button" aria-label="شغّلي الأغنية">
-            <svg id="play-ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </button>
-          <div class="tape-line"><b id="prog"></b></div>
-          <span id="ptime">0:00</span>
+        <div class="letter" id="letter">
+          <p class="ln">ملك،</p>
+          <p class="ln">عملتلك مرة صفحة، وكل حاجة فيها كانت من قلبي. المرة دي حبيت أعمل حاجة تانية خالص، كأني بقعد جنبك وبفتح دفتر جديد وأكتب من الأول.</p>
+          <p class="ln">مفيش هنا كلام منقول. كل سطر هنا اتكتب دلوقتي، مخصوص ليكي.</p>
+          <p class="ln">خدي وقتك في الدفتر، وكلي حاجة فيه.</p>
+          <p class="sig">— عبدالله</p>
+        </div>
+        <div class="env-hint" id="env-hint"><b></b> دوسي على الظرف</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3: photos ============ -->
+  <section class="chapter" id="ch3">
+    <div class="px h2"></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">٠٢</span><h2 class="sec-title">لحظاتنا</h2></div>
+      <p class="sec-sub">كل صورة فيهم ليها كلمة. دوسي على الصورة تكبر.</p>
+      <div class="pola-grid" id="grid"></div>
+      <button class="more-photos" id="more-photos" type="button">وريني الباقي (٤٣ صورة)</button>
+    </div>
+  </section>
+
+  <!-- ============ 4: reasons + puzzles ============ -->
+  <section class="chapter" id="ch4">
+    <div class="px h1"></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">٠٣</span><h2 class="sec-title">أسباب بحبك</h2></div>
+      <p class="sec-sub">دوسي على أي كارت، وراه سبب من الأسباب.</p>
+      <p class="flip-count" id="flipcount"></p>
+      <div class="reasons" id="reasons"></div>
+
+      <div class="puzzle">
+        <div class="sec-head" style="margin-top:26px"><span class="sec-no">٠٤</span><h2 class="sec-title">لغز القلوب</h2></div>
+        <p class="sec-sub">شوفي القلوب اللي بتولّع بالترتيب، ودوسي عليهم بنفس الترتيب.</p>
+        <div class="hseq" id="hseq">
+          <button type="button" data-i="0">♥</button>
+          <button type="button" data-i="1">♥</button>
+          <button type="button" data-i="2">♥</button>
+          <button type="button" data-i="3">♥</button>
+        </div>
+        <p class="pz-msg" id="pz-msg">دوسي «ابدئي» وأنا هوريكي الترتيب.</p>
+        <button class="more-photos" id="pz-go" type="button">ابدئي اللغز</button>
+      </div>
+
+      <div class="vault">
+        <h3>خزنة سرية</h3>
+        <p class="hint">الكود هو يوم أول مرة شوفنا بعض: ٧ / ١٠ (اكتبيه ٤ أرقام)</p>
+        <div class="row">
+          <input id="vault-code" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="كود الخزنة">
+          <button id="vault-go" type="button">افتحي</button>
+        </div>
+        <p class="pz-msg" id="vault-msg"></p>
+        <div class="secret" id="vault-secret">كنت خايف أقولك إني بحبك أول مرة، وكنت بجهّز الكلام في دماغي وأنا ماشي. وفي الآخر قلت حاجة تافهة خالص، وضحكتي، وخلاص أنا اتعلقت.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5: numbers ============ -->
+  <section class="chapter" id="ch5">
+    <div class="px h2"></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">٠٥</span><h2 class="sec-title">أرقامنا</h2></div>
+      <p class="sec-sub">اكتبي اسمك واسمي، وشوفي الأرقام بتقول إيه.</p>
+      <div class="calc-card">
+        <div class="calc-in">
+          <div class="f"><label for="n1">اسمك</label><input id="n1" value="ملك" autocomplete="off"></div>
+          <div class="f"><label for="n2">اسمي</label><input id="n2" value="عبدالله" autocomplete="off"></div>
+        </div>
+        <button class="calc-go" id="calc-go" type="button">احسبي نسبة الحب</button>
+        <div class="calc-res" id="calc-res">
+          <div class="calc-pct"><span id="calc-num">0</span><small>٪</small></div>
+          <div class="calc-bar"><b id="calc-bar"></b></div>
+          <p class="calc-note" id="calc-note"></p>
         </div>
       </div>
-    </div>
-  </section>
 
-<section id="sec-ask" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٨</span><h2 class="sec-title">سؤال</h2></div>
-    <p class="sec-sub">سؤال واحد بس، وجاوبي بصراحة.</p>
-    <div class="ask-card">
-      <p class="ask-q">بتحبيني؟</p>
-      <p class="ask-s">خدي وقتك… بس الإجابة التانية مش مضمونة.</p>
-      <div class="ask-btns" id="askbtns">
-        <button class="btn-yes" id="yes" type="button">أيوه ❤</button>
-        <button class="btn-no" id="no" type="button">لأ</button>
+      <div class="count-card" style="margin-top:14px">
+        <div class="count-big"><span id="days">0</span><small>يوم وإحنا في حياة بعض</small></div>
+        <div class="count-line"><span class="beat"></span><span>وبقالنا في النهاردة</span><span class="clk" id="clock">00:00:00</span></div>
+        <p class="count-foot">من ٢٧ فبراير ٢٠٢٤، والعداد مش بيقف.</p>
       </div>
-      <p id="ask-done">كنت عارف ❤ كل سنة وإنتي حبيبتي.</p>
+
+      <div class="sec-head" style="margin-top:26px"><span class="sec-no">٠٦</span><h2 class="sec-title">كروت مواعيد</h2></div>
+      <p class="sec-sub">دوسي على اللي يعجبك، وأنا هنفذه.</p>
+      <div class="dates" id="dates"></div>
     </div>
   </section>
 
-<section id="sec-final" class="wrap reveal">
-    <div class="sec-head"><span class="sec-no">٠٩</span><h2 class="sec-title">آخر صفحة</h2></div>
-    <p class="sec-sub">مش آخر كلام، بس آخر صفحة في الدفتر ده.</p>
-    <div class="final">
-      <p>ملك،</p>
-      <p>مش عارف السنة الجديدة فيها إيه، ومش عايز أعرف. عايز أعرف حاجة واحدة بس: إنك تكوني جنبي وأنا بكتب السطور دي.</p>
-      <p>إنتي الحاجة الحلوة اللي حصلت في سنتين، والسبب اللي بيخليني أرجع البيت وأنا مستني أسمع صوتك.</p>
-      <p>كل سنة وإنتي طيبة، وكل سنة وأنا بحبك أكتر من اللي قبله.</p>
-      <p class="sign">بحبك · عبدالله</p>
+  <!-- ============ 6: words ============ -->
+  <section class="chapter" id="ch6">
+    <div class="px h1"></div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">٠٧</span><h2 class="sec-title">كلام من قلبي</h2></div>
+      <p class="sec-sub">كل شوية سطر جديد، ولو عايزة تاني دوسي.</p>
+      <div class="quote-card">
+        <span class="quote-mark">”</span>
+        <p id="quote-text">…</p>
+        <div class="quote-foot"><div class="dots" id="dots"></div><button class="qnext" id="qnext" type="button">قولي كمان واحدة</button></div>
+      </div>
+
+      <div class="gen">
+        <p id="gen-line">دوسي على الزرار، وهقولك حاجة.</p>
+        <button id="gen-go" type="button">هاتلي كلمة غزل</button>
+      </div>
+
+      <div class="sec-head" style="margin-top:26px"><span class="sec-no">٠٨</span><h2 class="sec-title">حاجات صغيرة بحبها</h2></div>
+      <div class="small-list">
+        <div class="small-item"><div class="ic">✦</div><div><h3>مشوار قصير معاكي</h3><p>أي مشوار معاكي بيبقى أطول من وقته، وأنا مبسوط إنه بيطول.</p></div></div>
+        <div class="small-item"><div class="ic">☕</div><div><h3>قهوة على مهلنا</h3><p>فنجانين وضحكة طويلة، والدنيا كلها تستنى بره.</p></div></div>
+        <div class="small-item"><div class="ic">♪</div><div><h3>أغنيتنا</h3><p>أول ما تشتغل، أفتكرك على طول وأبتسم لوحدي.</p></div></div>
+        <div class="small-item"><div class="ic">☾</div><div><h3>سهرة وكلام</h3><p>نحكي في كل حاجة ولا حاجة، لحد ما النوم يغلبنا.</p></div></div>
+      </div>
+
+      <div class="sec-head" style="margin-top:26px"><span class="sec-no">٠٩</span><h2 class="sec-title">الشريط</h2></div>
+      <p class="sec-sub">أغنيتنا، على شريط كاسيت صغير.</p>
+      <div class="cassette">
+        <div class="cass-body">
+          <div class="cass-label">أغنيتنا · سايد أ</div>
+          <div class="cass-window">
+            <div class="reel" id="reel1"><i></i><i></i><i></i></div>
+            <div class="reel" id="reel2"><i></i><i></i><i></i></div>
+          </div>
+          <div class="cass-play">
+            <button id="play" type="button" aria-label="شغّلي الأغنية"><svg id="play-ico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <div class="tape-line"><b id="prog"></b></div>
+            <span id="ptime">0:00</span>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section id="sec-close" class="wrap reveal">
-    <div class="closing">
-      <p class="big">ومهما الدفتر خلص، حبي ليكي ما بيخلصش.</p>
-      <button class="again" id="again" type="button">اقري الرسالة تاني</button>
+  <!-- ============ 7: question + close ============ -->
+  <section class="chapter" id="ch7">
+    <div class="px h3">♥</div>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-no">١٠</span><h2 class="sec-title">سؤال مهم أوي</h2></div>
+      <p class="sec-sub">سؤال واحد بس، وإجابته معروفة من قبلي.</p>
+      <div class="ask-card">
+        <p class="ask-q">بتحبيني؟</p>
+        <p class="ask-s">فكّري كويس… في زرار منهم بيهرب.</p>
+        <div class="ask-btns" id="askbtns">
+          <button class="btn-yes" id="yes" type="button">أيوه، بحبك ❤</button>
+          <button class="btn-no" id="no" type="button">لأ</button>
+        </div>
+        <p id="ask-done">كنت عارف ❤</p>
+      </div>
+
+      <div class="sec-head" style="margin-top:26px"><span class="sec-no">١١</span><h2 class="sec-title">آخر صفحة</h2></div>
+      <div class="final">
+        <p>ملك،</p>
+        <p>مش عارف السنة الجديدة فيها إيه، ومش عايز أعرف. عايز أعرف حاجة واحدة بس: إنك تكوني جنبي وأنا بكتب السطور دي.</p>
+        <p>إنتي الحاجة الحلوة اللي حصلت في سنتين، والسبب اللي بيخليني أرجع البيت وأنا مستني أسمع صوتك.</p>
+        <p>كل سنة وإنتي طيبة، وكل سنة وأنا بحبك أكتر من اللي قبله.</p>
+        <p class="sign">بحبك · عبدالله</p>
+      </div>
+      <p class="saved" id="answer-note"></p>
+      <div class="closing">
+        <p class="big">ومهما الدفتر خلص، حبي ليكي ما بيخلصش.</p>
+        <button class="again" id="again" type="button">اقري الرسالة تاني</button>
+      </div>
     </div>
   </section>
 
@@ -486,8 +605,10 @@ footer .hrt{color:var(--coral);font-size:1rem}
   var el = function(id){ return document.getElementById(id); };
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return "٠١٢٣٤٥٦٧٨٩"[+d]; }); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]; }); }
+  function store(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function read(k){ try { return localStorage.getItem(k) || ""; } catch(e){ return ""; } }
 
-  /* ================= content (كله جديد) ================= */
+  /* ================= content ================= */
   var QUOTES = [
     "الحب مش كلام بيتقال في يوم، الحب إني أفضل موجود.",
     "كل مرة بختارك، بختارك من أول وجديد.",
@@ -503,6 +624,21 @@ footer .hrt{color:var(--coral);font-size:1rem}
     "البيت مش مكان، البيت صوتك."
   ];
 
+  var FLIRTS = [
+    "لو الحب شغلانة، كنت بقيت مدير عام على قلبك.",
+    "إنتي الحاجة الوحيدة اللي بتكسب في كل مرة أنا بغلط فيها.",
+    "قلبي عامل زي التليفون: بيشحن أول ما يشوف اسمك.",
+    "لو في مسابقة «أحلى ضحكة»، كنت هعملك إنتي وكنت هنسحب.",
+    "أنا مش بحبك عشان حاجة، بحبك وخلاص، وده أصعب حاجة تتشرح.",
+    "لو الدنيا فيها زر «أرجع للحظة»، هدوس على أول مرة شوفتك.",
+    "إنتي بتعملي حاجة غريبة: بتخلي الشاي العادي طعمه حلو.",
+    "أنا بحبك زي ما بتحبي تنامي: من غير مجهود وبكل قلبك.",
+    "خدي بالك: قلبي بقى مكان مزدحم، كله فيكي.",
+    "إنتي السبب إن «بكرة» بقى كلمة حلوة.",
+    "أنا عارف إنك بتقراي ده وبتضحكي، وده اللي بخليني أكتب.",
+    "لو كان في جواب للسؤال «إنتي إيه بالنسبالي»، كان الجواب: كل حاجة."
+  ];
+
   var REASONS = [
     { t:"ضحكتك",   p:"أول حاجة بحبها في يومي. حتى لو اليوم كله كان تعبان، بضحكة منك بيتظبط." },
     { t:"طيبتك",   p:"إنتي بتسامحي بسرعة، وبتدّي من غير ما تحسبي. ده أندر حاجة في الدنيا." },
@@ -514,21 +650,13 @@ footer .hrt{color:var(--coral);font-size:1rem}
     { t:"إنك إنتي", p:"مفيش سبب واحد. إنتي كل الأسباب مرة واحدة، وده اللي مش هعرف أشرحه." }
   ];
 
-  var CAPS = [
-    "لقطة بحبها",
-    "إيدك أحلى حاجة في الصورة",
-    "ضحكتك هنا أحلى من أي حاجة",
-    "إحنا وبس",
-    "لقطة من يوم حلو",
-    "شمس وإنتي",
-    "قلبي في إيدك",
-    "أنا اللي جنبك",
-    "اليوم ده مش هنساه",
-    "بحب التفاصيل دي",
-    "كل صورة فيهم ليها حكاية",
-    "لو الدنيا صورتنا، دي أحلى صورة",
-    "معاكي الوقت بيعدي بسرعة",
-    "بحبك في الصورة دي أكتر"
+  var CAPS = ["لقطة بحبها","إيدك أحلى حاجة في الصورة","ضحكتك هنا أحلى من أي حاجة","إحنا وبس","لقطة من يوم حلو","شمس وإنتي","قلبي في إيدك","أنا اللي جنبك","اليوم ده مش هنساه","بحب التفاصيل دي","كل صورة فيهم ليها حكاية","لو الدنيا صورتنا، دي أحلى صورة","معاكي الوقت بيعدي بسرعة","بحبك في الصورة دي أكتر"];
+
+  var DATES = [
+    { ic:"☾", t:"عشاء على النور", p:"شمعتين وطبخة بسيطة، والموبايلات بعيدة." },
+    { ic:"✧", t:"مشوار بالليل", p:"نلف في الشوارع من غير هدف، ونرجع نقول حكايات." },
+    { ic:"≈", t:"يوم على البحر", p:"ميّة وملح وهوا، وإحنا قاعدين نسكت ونضحك." },
+    { ic:"☕", t:"قهوة الصبح", p:"نفس المكان ونفس الطلب، وضحكة جديدة." }
   ];
 
   var HIDDEN = { "1798750807702-bc5575e5.webp":1, "1798753288743-66ab46f2.webp":1 };
@@ -537,9 +665,7 @@ footer .hrt{color:var(--coral);font-size:1rem}
   /* ================= gate ================= */
   var gate = el("gate"), app = el("app");
   var form = el("gate-form"), passEl = el("pass"), errEl = el("gate-err"), gateBtn = el("gate-btn");
-
   function setTok(t){ TOK = t || ""; try { t ? sessionStorage.setItem(TOK_KEY, t) : sessionStorage.removeItem(TOK_KEY); } catch(e){} }
-
   async function login(pass){
     var r = await fetch(API + "/api/session", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ pass: pass }) });
     if (!r.ok) return null;
@@ -552,6 +678,7 @@ footer .hrt{color:var(--coral);font-size:1rem}
     return r;
   }
   function assetUrl(path){ return API + path + (path.indexOf("?") > 0 ? "&" : "?") + "t=" + encodeURIComponent(TOK); }
+  function photoSrc(name){ return assetUrl("/photos/" + encodeURIComponent(name)); }
 
   form.addEventListener("submit", async function(ev){
     ev.preventDefault();
@@ -563,12 +690,11 @@ footer .hrt{color:var(--coral);font-size:1rem}
       if (!t) { errEl.textContent = "الكلمة مش دي، جرّبي تاني."; passEl.value = ""; passEl.focus(); return; }
       setTok(t); passEl.value = "";
       await start();
-    } catch(e) {
-      errEl.textContent = "النت قطع، جرّبي تاني.";
-    } finally { gateBtn.disabled = false; gateBtn.textContent = "افتحي"; }
+    } catch(e) { errEl.textContent = "النت قطع، جرّبي تاني."; }
+    finally { gateBtn.disabled = false; gateBtn.textContent = "افتحي"; }
   });
 
-  /* ================= boot ================= */
+  /* ================= state ================= */
   var state = { photos: [] };
 
   async function start(){
@@ -576,66 +702,104 @@ footer .hrt{color:var(--coral);font-size:1rem}
     setTimeout(function(){ gate.style.display = "none"; }, 750);
     app.hidden = false;
     requestAnimationFrame(function(){ app.classList.add("on"); });
+    el("heartsbar").classList.add("on");
     renderStatic();
+    var today = new Date();
+    var stamp = today.getFullYear() + "-" + (today.getMonth()+1) + "-" + today.getDate();
+    if (!read("dftr_first")) store("dftr_first", stamp);
+    else el("open-note").textContent = "آخر مرة فتحتي الدفتر: " + read("dftr_first");
     try {
       var r = await api("/api/photos");
       var d = await r.json().catch(function(){ return {}; });
       var photos = (d && d.photos) || [];
       photos = photos.filter(function(p){ return p && p.name && !HIDDEN[p.name]; });
-      photos.sort(function(a,b){
-        var ka = a.created || a.name, kb = b.created || b.name;
-        return ka < kb ? -1 : ka > kb ? 1 : 0;
-      });
+      photos.sort(function(a,b){ var ka = a.created || a.name, kb = b.created || b.name; return ka < kb ? -1 : ka > kb ? 1 : 0; });
       state.photos = photos;
     } catch(e) { state.photos = []; }
-    renderGallery();
+    renderGrid();
     setupAudio();
     var hp = el("hero-photo");
     if (hp && state.photos.length) {
       var pick = state.photos.filter(function(x){ return x.name === HERO; })[0] || state.photos[state.photos.length - 1];
       hp.src = photoSrc(pick.name);
     }
-    document.body.classList.add("ready");
+    restoreSaved();
   }
+
+  /* ================= photos grid ================= */
+  var lazyObs = null, shownAll = false;
+  function renderGrid(){
+    var grid = el("grid");
+    grid.innerHTML = "";
+    if (!state.photos.length){
+      var p = document.createElement("p"); p.className = "muted"; p.style.fontSize = ".85rem";
+      p.textContent = "الصور مش راضية تيجي دلوقتي. جرّبي تحديث الصفحة.";
+      grid.appendChild(p); el("more-photos").style.display = "none"; return;
+    }
+    if (lazyObs) { lazyObs.disconnect(); lazyObs = null; }
+    if ("IntersectionObserver" in window){
+      lazyObs = new IntersectionObserver(function(es){
+        es.forEach(function(en){ var im = en.target; if (im.dataset.src && !im.src) im.src = im.dataset.src; lazyObs.unobserve(im); });
+      }, { rootMargin: "300px" });
+    }
+    var limit = shownAll ? state.photos.length : Math.min(8, state.photos.length);
+    state.photos.slice(0, limit).forEach(function(ph, i){
+      var cap = CAPS[i % CAPS.length];
+      var fig = document.createElement("figure"); fig.className = "pola";
+      var box = document.createElement("div"); box.className = "ph";
+      var img = document.createElement("img"); img.alt = cap; img.decoding = "async";
+      var src = photoSrc(ph.name);
+      if (i < 4 || !lazyObs) img.src = src; else { img.dataset.src = src; img.loading = "lazy"; lazyObs.observe(img); }
+      img.addEventListener("click", function(){ openViewer(src, cap); });
+      box.appendChild(img);
+      var fc = document.createElement("figcaption"); fc.textContent = cap;
+      fig.appendChild(box); fig.appendChild(fc);
+      grid.appendChild(fig);
+    });
+    var mb = el("more-photos");
+    if (shownAll || state.photos.length <= 8) { mb.style.display = "none"; }
+    else { mb.style.display = "block"; mb.textContent = "وريني الباقي (" + ar(state.photos.length) + " صورة)"; }
+  }
+  el("more-photos").addEventListener("click", function(){ shownAll = true; renderGrid(); });
+
+  function openViewer(src, cap){
+    el("viewer-img").src = src; el("viewer-cap").textContent = cap || "";
+    el("viewer").classList.add("open");
+  }
+  el("viewer").addEventListener("click", function(e){ if (e.target.id !== "viewer-img") el("viewer").classList.remove("open"); });
 
   /* ================= counter ================= */
   function tick(){
     var now = new Date();
-    var days = Math.floor((now - START) / 86400000);
-    el("days").textContent = days;
+    el("days").textContent = Math.floor((now - START) / 86400000);
     var s = Math.floor((now - START) / 1000);
-    var hh = Math.floor(s / 3600) % 24, mm = Math.floor(s / 60) % 60, ss = s % 60;
-    el("clock").textContent = [hh, mm, ss].map(function(n){ return (n < 10 ? "0" : "") + n; }).join(":");
+    el("clock").textContent = [Math.floor(s/3600)%24, Math.floor(s/60)%60, s%60].map(function(n){ return (n<10?"0":"")+n; }).join(":");
   }
 
   /* ================= quotes ================= */
   var qi = 0, qTimer = null;
   function renderDots(){
     var d = el("dots"); d.innerHTML = "";
-    QUOTES.forEach(function(_, i){
-      var b = document.createElement("i");
-      if (i === qi) b.className = "on";
-      d.appendChild(b);
-    });
+    QUOTES.forEach(function(_, i){ var b = document.createElement("i"); if (i === qi) b.className = "on"; d.appendChild(b); });
   }
   function showQuote(i, instant){
     qi = (i + QUOTES.length) % QUOTES.length;
     var t = el("quote-text");
     if (instant) { t.textContent = QUOTES[qi]; renderDots(); return; }
     t.classList.add("out");
-    setTimeout(function(){ t.textContent = QUOTES[qi]; t.classList.remove("out"); renderDots(); }, 420);
+    setTimeout(function(){ t.textContent = QUOTES[qi]; t.classList.remove("out"); renderDots(); }, 380);
   }
-  function startQuotes(){
-    showQuote(0, true);
-    qTimer = setInterval(function(){ showQuote(qi + 1); }, 8000);
-  }
+  function startQuotes(){ showQuote(0, true); qTimer = setInterval(function(){ showQuote(qi + 1); }, 9000); }
   el("qnext").addEventListener("click", function(){
-    if (qTimer) clearInterval(qTimer);
-    showQuote(qi + 1);
-    qTimer = setInterval(function(){ showQuote(qi + 1); }, 8000);
+    if (qTimer) clearInterval(qTimer); showQuote(qi + 1);
+    qTimer = setInterval(function(){ showQuote(qi + 1); }, 9000);
   });
 
   /* ================= reasons ================= */
+  function updateFlipCount(){
+    var n = document.querySelectorAll(".flip.on").length, box = el("flipcount");
+    if (box) box.innerHTML = n ? ("قلبتي <b>" + ar(n) + "</b> من " + ar(REASONS.length) + " كارت") : "لسه ما قلبتيش ولا كارت… يلا ابدئي";
+  }
   function renderReasons(){
     var box = el("reasons"); box.innerHTML = "";
     REASONS.forEach(function(r, i){
@@ -649,76 +813,126 @@ footer .hrt{color:var(--coral);font-size:1rem}
     });
   }
 
-  /* ================= gallery ================= */
-  var lazyObs = null;
-  function photoSrc(name){ return assetUrl("/photos/" + encodeURIComponent(name)); }
-
-  function renderGallery(){
-    var strip = el("strip"); strip.innerHTML = "";
-    if (!state.photos.length){
-      var p = document.createElement("p");
-      p.className = "muted"; p.style.fontSize = ".85rem";
-      p.textContent = "الصور مش راضية تيجي دلوقتي. جرّبي تحديث الصفحة.";
-      strip.appendChild(p);
-      el("pcnt").textContent = "";
+  /* ================= heart sequence puzzle ================= */
+  var pzSeq = [], pzInput = [], pzBusy = false;
+  function lightHeart(i, ms){
+    var b = document.querySelector('.hseq button[data-i="' + i + '"]');
+    if (!b) return;
+    b.classList.add("lit");
+    setTimeout(function(){ b.classList.remove("lit"); }, ms || 320);
+  }
+  function playSeq(){
+    if (pzBusy) return;
+    pzBusy = true; pzInput = [];
+    pzSeq = [];
+    for (var k = 0; k < 4; k++) pzSeq.push(Math.floor(Math.random() * 4));
+    el("pz-msg").textContent = "بصي كويس…";
+    var t = 0;
+    pzSeq.forEach(function(idx){ setTimeout(function(){ lightHeart(idx, 380); }, 500 + t); t += 620; });
+    setTimeout(function(){ pzBusy = false; el("pz-msg").textContent = "دورك: دوسي على نفس الترتيب."; }, 500 + t + 200);
+  }
+  function tapHeart(i){
+    if (pzBusy) return;
+    lightHeart(i, 200);
+    pzInput.push(i);
+    var pos = pzInput.length - 1;
+    if (pzInput[pos] !== pzSeq[pos]) {
+      pzInput = []; el("pz-msg").textContent = "مش الترتيب ده… جرّبي تاني، دوسي ابدئي.";
+      el("pz-msg").className = "pz-msg";
       return;
     }
-    if (lazyObs) { lazyObs.disconnect(); lazyObs = null; }
-    if ("IntersectionObserver" in window){
-      lazyObs = new IntersectionObserver(function(entries){
-        entries.forEach(function(en){
-          if (!en.isIntersecting) return;
-          var img = en.target;
-          if (img.dataset.src && !img.src){ img.src = img.dataset.src; }
-          lazyObs.unobserve(img);
-        });
-      }, { root: strip, rootMargin: "400px" });
+    if (pzInput.length === pzSeq.length) {
+      pzBusy = true;
+      el("pz-msg").textContent = "برافو عليكي ❤ عرفتيها من أول مرة.";
+      el("pz-msg").className = "pz-msg ok";
+      store("dftr_puzzle", "1");
+      burst(14);
+      setTimeout(function(){ pzBusy = false; }, 600);
     }
-    state.photos.forEach(function(ph, i){
-      var cap = CAPS[i % CAPS.length];
-      var fig = document.createElement("figure");
-      fig.className = "pola";
-      var box = document.createElement("div");
-      box.className = "ph";
-      var img = document.createElement("img");
-      img.alt = cap; img.decoding = "async";
-      var src = photoSrc(ph.name);
-      if (i < 4 || !lazyObs) { img.src = src; }
-      else { img.dataset.src = src; img.loading = "lazy"; lazyObs.observe(img); }
-      img.addEventListener("click", function(){ openViewer(src, cap); });
-      box.appendChild(img);
-      var fc = document.createElement("figcaption");
-      fc.textContent = cap;
-      fig.appendChild(box); fig.appendChild(fc);
-      strip.appendChild(fig);
-    });
-    el("pcnt").textContent = ar(state.photos.length) + " صورة";
-    strip.addEventListener("scroll", function(){
-      var idx = Math.round(strip.scrollLeft / (strip.scrollWidth / state.photos.length)) + 1;
-      el("pcnt").textContent = ar(Math.min(idx, state.photos.length)) + " / " + ar(state.photos.length);
-    }, { passive: true });
   }
 
-  function openViewer(src, cap){
-    el("viewer-img").src = src;
-    el("viewer-cap").textContent = cap || "";
-    el("viewer").classList.add("open");
+  /* ================= vault ================= */
+  function setupVault(){
+    el("vault-go").addEventListener("click", function(){
+      var v = (el("vault-code").value || "").replace(/\D/g, "");
+      var ok = (v === "0710" || v === "710" || v === "107" || v === "1007");
+      if (ok) {
+        el("vault-secret").classList.add("show");
+        el("vault-msg").textContent = "الخزنة اتفتحت ❤";
+        el("vault-msg").className = "pz-msg ok";
+        store("dftr_vault", "1"); burst(10);
+      } else {
+        el("vault-msg").textContent = "الكود مش ده. فكّري في يوم ٧ أكتوبر.";
+        el("vault-msg").className = "pz-msg";
+      }
+    });
   }
-  el("viewer").addEventListener("click", function(e){
-    if (e.target.id !== "viewer-img") el("viewer").classList.remove("open");
-  });
+
+  /* ================= love meter ================= */
+  function hashStr(str){ var h = 0; for (var i = 0; i < str.length; i++){ h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; } return Math.abs(h); }
+  function setupCalc(){
+    el("calc-go").addEventListener("click", function(){
+      var a = (el("n1").value || "").trim(), b = (el("n2").value || "").trim();
+      if (!a || !b) { el("n1").focus(); return; }
+      store("dftr_name1", a); store("dftr_name2", b);
+      var pct = 92 + (hashStr([a,b].sort().join("+")) % 9);
+      el("calc-res").classList.add("show");
+      el("calc-bar").style.width = "0%";
+      var cur = 0;
+      var t = setInterval(function(){
+        cur += Math.max(1, Math.round(pct / 22));
+        if (cur >= pct) { cur = pct; clearInterval(t); }
+        el("calc-num").textContent = cur;
+      }, 45);
+      setTimeout(function(){ el("calc-bar").style.width = pct + "%"; }, 60);
+      el("calc-note").textContent = pct >= 99 ? "القلب مكانش محتاج يحسب. النتيجة كانت معروفة." : "أي رقم يطلع، الحقيقة أكتر من كده.";
+    });
+  }
+
+  /* ================= date cards ================= */
+  function renderDates(){
+    var box = el("dates"); box.innerHTML = "";
+    var picked = read("dftr_dates").split(",").filter(Boolean);
+    DATES.forEach(function(d, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "date-card" + (picked.indexOf(String(i)) >= 0 ? " picked" : "");
+      b.innerHTML = '<div class="ic">' + d.ic + '</div><div><h4>' + esc(d.t) + '</h4><p>' + esc(d.p) + '</p></div>';
+      b.addEventListener("click", function(){
+        var cur = read("dftr_dates").split(",").filter(Boolean);
+        var idx = cur.indexOf(String(i));
+        if (idx >= 0) cur.splice(idx, 1); else cur.push(String(i));
+        store("dftr_dates", cur.join(","));
+        b.classList.toggle("picked");
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ================= generator ================= */
+  var gi = -1;
+  function setupGen(){
+    el("gen-go").addEventListener("click", function(){
+      var line = el("gen-line");
+      line.classList.add("out");
+      setTimeout(function(){
+        var n = Math.floor(Math.random() * FLIRTS.length);
+        if (n === gi) n = (n + 1) % FLIRTS.length;
+        gi = n;
+        line.textContent = FLIRTS[gi];
+        line.classList.remove("out");
+      }, 300);
+    });
+  }
 
   /* ================= audio ================= */
-  var audio = el("audio"), playing = false;
+  var audio = el("audio");
   var PLAY = '<path d="M8 5v14l11-7z"/>', PAUSE = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
   function fmt(s){ if (!isFinite(s) || s < 0) s = 0; var m = Math.floor(s/60), ss = Math.floor(s%60); return m + ":" + (ss<10?"0":"") + ss; }
   function setupAudio(){
-    if (!audio.src) audio.src = assetUrl("/asset/2-song.mp3");
-    el("play").addEventListener("click", function(){
-      if (audio.paused) audio.play().catch(function(){}); else audio.pause();
-    });
-    audio.addEventListener("play", function(){ playing = true; el("play-ico").innerHTML = PAUSE; el("reel1").classList.add("spin"); el("reel2").classList.add("spin"); });
-    audio.addEventListener("pause", function(){ playing = false; el("play-ico").innerHTML = PLAY; el("reel1").classList.remove("spin"); el("reel2").classList.remove("spin"); });
+    audio.src = assetUrl("/asset/2-song.mp3");
+    el("play").addEventListener("click", function(){ if (audio.paused) audio.play().catch(function(){}); else audio.pause(); });
+    audio.addEventListener("play", function(){ el("play-ico").innerHTML = PAUSE; el("reel1").classList.add("spin"); el("reel2").classList.add("spin"); });
+    audio.addEventListener("pause", function(){ el("play-ico").innerHTML = PLAY; el("reel1").classList.remove("spin"); el("reel2").classList.remove("spin"); });
     audio.addEventListener("timeupdate", function(){
       var d = audio.duration || 0;
       el("prog").style.width = d ? (audio.currentTime / d * 100) + "%" : "0%";
@@ -734,35 +948,34 @@ footer .hrt{color:var(--coral);font-size:1rem}
     var pad = 14;
     if (!btn.classList.contains("free")) {
       var r = btn.getBoundingClientRect();
-      btn.style.width = r.width + "px";
-      btn.style.height = r.height + "px";
+      btn.style.width = r.width + "px"; btn.style.height = r.height + "px";
       btn.classList.add("free");
     }
     var w = btn.offsetWidth || 80, h = btn.offsetHeight || 48;
-    var maxX = Math.max(pad, window.innerWidth - w - pad);
-    var maxY = Math.max(pad, window.innerHeight - h - pad);
-    var x = pad + Math.random() * (maxX - pad);
-    var y = pad + Math.random() * (maxY - pad);
-    btn.style.left = Math.min(x, maxX) + "px";
-    btn.style.top = Math.min(y, maxY) + "px";
+    var maxX = Math.max(pad, window.innerWidth - w - pad), maxY = Math.max(pad, window.innerHeight - h - pad);
+    btn.style.left = Math.min(pad + Math.random() * (maxX - pad), maxX) + "px";
+    btn.style.top = Math.min(pad + Math.random() * (maxY - pad), maxY) + "px";
     noTries++;
     btn.textContent = NO_TEXT[Math.min(noTries, NO_TEXT.length - 1)];
     btn.style.transform = "scale(" + Math.max(0.66, 1 - noTries * 0.05) + ")";
   }
   function setupAsk(){
     var no = el("no"), yes = el("yes");
-    ["mouseenter","touchstart","pointerdown","focus"].forEach(function(ev){
-      no.addEventListener(ev, function(e){ if (ev !== "focus") e.preventDefault(); dodge(no); }, { passive: false });
+    ["mouseenter","touchstart","pointerdown"].forEach(function(ev){
+      no.addEventListener(ev, function(e){ e.preventDefault(); dodge(no); }, { passive: false });
     });
     no.addEventListener("click", function(e){ e.preventDefault(); dodge(no); });
     yes.addEventListener("click", function(){
       el("ask-done").classList.add("show");
       no.style.display = "none";
-      burst();
+      store("dftr_answer", "yes");
+      confetti();
+      var d = read("dftr_first") || "";
+      el("answer-note").textContent = "إجابتك اتسجلت هنا ❤" + (d ? (" — " + d) : "");
     });
   }
 
-  /* ================= petals / hearts ================= */
+  /* ================= petals ================= */
   var canvas = el("petals");
   function startPetals(){
     if (!canvas || !canvas.getContext) return;
@@ -777,8 +990,7 @@ footer .hrt{color:var(--coral);font-size:1rem}
     }
     function heart(x, y, s, rot, color, a){
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-      ctx.globalAlpha = a; ctx.fillStyle = color;
-      ctx.beginPath();
+      ctx.globalAlpha = a; ctx.fillStyle = color; ctx.beginPath();
       ctx.moveTo(0, 3);
       ctx.bezierCurveTo(-6, -3, -9, -8, -4.5, -11);
       ctx.bezierCurveTo(-2, -12.6, 0, -10.4, 0, -8.2);
@@ -787,18 +999,10 @@ footer .hrt{color:var(--coral);font-size:1rem}
       ctx.closePath(); ctx.fill(); ctx.restore();
     }
     function spawn(init){
-      return {
-        x: Math.random() * W,
-        y: init ? Math.random() * H : -20,
-        s: 0.7 + Math.random() * 1.5,
-        vy: 0.18 + Math.random() * 0.42,
-        sway: 0.4 + Math.random() * 1.1,
-        ph: Math.random() * Math.PI * 2,
-        rot: (Math.random() - .5) * 0.5,
-        vr: (Math.random() - .5) * 0.008,
-        c: COLORS[Math.floor(Math.random() * COLORS.length)],
-        a: 0.18 + Math.random() * 0.4
-      };
+      return { x: Math.random()*W, y: init ? Math.random()*H : -20, s: .7 + Math.random()*1.5,
+        vy: .18 + Math.random()*.42, sway: .4 + Math.random()*1.1, ph: Math.random()*Math.PI*2,
+        rot: (Math.random()-.5)*.5, vr: (Math.random()-.5)*.008,
+        c: COLORS[Math.floor(Math.random()*COLORS.length)], a: .18 + Math.random()*.4 };
     }
     size();
     var n = Math.round(Math.min(46, Math.max(16, W / 9)));
@@ -807,7 +1011,7 @@ footer .hrt{color:var(--coral);font-size:1rem}
       ctx.clearRect(0, 0, W, H);
       for (var i = 0; i < parts.length; i++){
         var p = parts[i];
-        p.ph += 0.01; p.y += p.vy; p.x += Math.sin(p.ph) * p.sway * 0.35; p.rot += p.vr;
+        p.ph += .01; p.y += p.vy; p.x += Math.sin(p.ph)*p.sway*.35; p.rot += p.vr;
         if (p.y > H + 30 || p.x < -40 || p.x > W + 40) parts[i] = spawn(false);
         heart(p.x, p.y, p.s, p.rot, p.c, p.a);
       }
@@ -816,32 +1020,84 @@ footer .hrt{color:var(--coral);font-size:1rem}
     window.addEventListener("resize", size);
     loop();
   }
-  function burst(){
-    for (var i = 0; i < 14; i++) (function(k){
+
+  function burst(k){
+    for (var i = 0; i < (k || 12); i++) (function(j){
       setTimeout(function(){
         var d = document.createElement("div");
         d.textContent = "❤";
-        d.style.cssText = "position:fixed;z-index:70;font-size:" + (16 + Math.random()*22) + "px;color:" + ["#d1603f","#e8836a","#7c3a52"][k%3] + ";left:" + (20 + Math.random()*80) + "%;top:60%;pointer-events:none;transition:transform 1.6s ease-out, opacity 1.6s ease-out;opacity:1";
+        d.style.cssText = "position:fixed;z-index:70;font-size:" + (16 + Math.random()*22) + "px;color:" + ["#d1603f","#e8836a","#7c3a52"][j%3] + ";left:" + (20 + Math.random()*80) + "%;top:60%;pointer-events:none;transition:transform 1.6s ease-out, opacity 1.6s ease-out;opacity:1";
         document.body.appendChild(d);
         requestAnimationFrame(function(){ d.style.transform = "translateY(-" + (120 + Math.random()*160) + "px) scale(1.3)"; d.style.opacity = "0"; });
         setTimeout(function(){ d.remove(); }, 1800);
-      }, k * 90);
+      }, j * 90);
     })(i);
   }
 
-  /* ================= reveal + progress ================= */
-  function startReveal(){
-    var items = [].slice.call(document.querySelectorAll(".reveal"));
-    if (!("IntersectionObserver" in window)) { items.forEach(function(n){ n.classList.add("in"); }); return; }
-    var io = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    items.forEach(function(n){ io.observe(n); });
-    window.addEventListener("scroll", function(){
+  /* ================= confetti ================= */
+  function confetti(){
+    var cv = el("confetti");
+    if (!cv || !cv.getContext) return;
+    cv.classList.add("on");
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = window.innerWidth, H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var cols = ["#d1603f","#e8836a","#7c3a52","#a8b79a","#e0b9a3","#f6d9b8"];
+    var ps = [];
+    for (var i = 0; i < 90; i++){
+      ps.push({ x: Math.random()*W, y: -20 - Math.random()*H*0.5, w: 4 + Math.random()*7, h: 6 + Math.random()*9,
+        vy: 1.6 + Math.random()*3.4, vx: (Math.random()-.5)*1.6, rot: Math.random()*Math.PI, vr: (Math.random()-.5)*.2,
+        c: cols[Math.floor(Math.random()*cols.length)] });
+    }
+    var start = Date.now();
+    function frame(){
+      ctx.clearRect(0, 0, W, H);
+      var alive = false;
+      ps.forEach(function(p){
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vy += 0.02;
+        if (p.y < H + 30) alive = true;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w/2, -p.h/2, p.w, p.h); ctx.restore();
+      });
+      if (alive && Date.now() - start < 6000) requestAnimationFrame(frame);
+      else { cv.classList.remove("on"); ctx.clearRect(0, 0, W, H); }
+    }
+    frame();
+  }
+
+  /* ================= hearts bar + parallax ================= */
+  function setupChapters(){
+    var chapters = [].slice.call(document.querySelectorAll(".chapter"));
+    var bar = el("heartsbar");
+    var hearts = [].slice.call(bar.querySelectorAll(".hb"));
+    hearts.forEach(function(h, i){
+      h.addEventListener("click", function(){ chapters[i].scrollIntoView({ behavior: "smooth", block: "start" }); });
+    });
+    var cur = 0;
+    function update(){
+      var y = window.scrollY + window.innerHeight * 0.45;
+      var idx = 0;
+      chapters.forEach(function(c, i){ if (c.offsetTop <= y) idx = i; });
+      if (idx !== cur){
+        cur = idx;
+        hearts.forEach(function(h, i){
+          h.classList.toggle("on", i <= cur);
+          h.classList.toggle("cur", i === cur);
+        });
+        el("hb-lbl").textContent = ar(cur + 1) + " / " + ar(chapters.length);
+      }
+      var pxes = document.querySelectorAll(".px");
+      for (var i = 0; i < pxes.length; i++){
+        var e = pxes[i], r = e.parentNode.getBoundingClientRect();
+        var off = (r.top + r.height / 2 - window.innerHeight / 2) * 0.08;
+        e.style.transform = "translateY(" + off.toFixed(1) + "px)";
+      }
       var h = document.documentElement;
-      var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
-      el("bar").style.width = (p * 100) + "%";
-    }, { passive: true });
+      el("bar").style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + "%";
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   /* ================= envelope ================= */
@@ -854,71 +1110,47 @@ footer .hrt{color:var(--coral);font-size:1rem}
         el("letter").classList.add("show");
         document.querySelector(".env-wrap").classList.add("faded");
         el("env-hint").style.opacity = "0";
-        el("cue").classList.add("show");
       }, 420);
     }
     env.addEventListener("click", open);
     env.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
   }
 
-  function updateFlipCount(){
-    var n = document.querySelectorAll(".flip.on").length;
-    var box = el("flipcount");
-    if (!box) return;
-    box.innerHTML = n ? ("قلبتي <b>" + ar(n) + "</b> من " + ar(REASONS.length) + " كارت") : "لسه ما قلبتيش ولا كارت… يلا ابدئي";
-  }
-
-  /* ================= love calculator ================= */
-  function hashStr(str){
-    var h = 0;
-    for (var i = 0; i < str.length; i++) { h = ((h << 5) - h) + str.charCodeAt(i); h |= 0; }
-    return Math.abs(h);
-  }
-  function setupCalc(){
-    var go = el("calc-go");
-    if (!go) return;
-    go.addEventListener("click", function(){
-      var a = (el("n1").value || "").trim();
-      var b = (el("n2").value || "").trim();
-      if (!a || !b) { el("n1").focus(); return; }
-      var base = [a, b].sort().join("+");
-      var pct = 92 + (hashStr(base) % 9);
-      var res = el("calc-res");
-      res.classList.add("show");
-      el("calc-bar").style.width = "0%";
-      var cur = 0;
-      var t = setInterval(function(){
-        cur += Math.max(1, Math.round(pct / 22));
-        if (cur >= pct) { cur = pct; clearInterval(t); }
-        el("calc-num").textContent = cur;
-      }, 45);
-      setTimeout(function(){ el("calc-bar").style.width = pct + "%"; }, 60);
-      el("calc-note").textContent = pct >= 99
-        ? "القلب مكانش محتاج يحسب. النتيجة كانت معروفة."
-        : "أي رقم يطلع، الحقيقة أكتر من كده.";
-    });
-  }
-
   function setupNav(){
-    var g = el("intro-go");
-    if (g) g.addEventListener("click", function(){ el("env").scrollIntoView({ behavior: "smooth", block: "start" }); });
-    var ag = el("again");
-    if (ag) ag.addEventListener("click", function(){
+    el("intro-go").addEventListener("click", function(){ el("ch2").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    el("again").addEventListener("click", function(){
       var env = el("envelope"), letter = el("letter"), wrap = document.querySelector(".env-wrap");
       env.classList.remove("open"); letter.classList.remove("show");
       wrap.classList.remove("faded"); el("env-hint").style.opacity = "1";
-      el("env").scrollIntoView({ behavior: "smooth", block: "start" });
+      el("ch2").scrollIntoView({ behavior: "smooth", block: "start" });
       setTimeout(function(){ env.click(); }, 900);
     });
   }
 
-  function renderStatic(){
-    tick(); setInterval(tick, 1000);
-    startQuotes(); renderReasons(); updateFlipCount(); setupEnvelope(); setupAsk(); setupCalc(); setupNav();
-    startReveal(); startPetals();
+  function restoreSaved(){
+    var a = read("dftr_name1"), b = read("dftr_name2");
+    if (a) el("n1").value = a;
+    if (b) el("n2").value = b;
+    if (read("dftr_answer") === "yes") {
+      el("ask-done").classList.add("show");
+      el("no").style.display = "none";
+      var d = read("dftr_first");
+      el("answer-note").textContent = "إجابتك اتسجلت هنا ❤" + (d ? (" — " + d) : "");
+    }
+    if (read("dftr_vault") === "1") { el("vault-secret").classList.add("show"); el("vault-msg").textContent = "الخزنة مفتوحة ❤"; el("vault-msg").className = "pz-msg ok"; }
   }
 
-  /* ================= auto-resume ================= */
+  function renderStatic(){
+    tick(); setInterval(tick, 1000);
+    startQuotes(); renderReasons(); updateFlipCount();
+    setupEnvelope(); setupAsk(); setupCalc(); setupGen(); setupVault(); setupNav();
+    renderDates(); setupChapters(); startPetals();
+    [].slice.call(document.querySelectorAll(".hseq button")).forEach(function(b){
+      b.addEventListener("click", function(){ tapHeart(parseInt(b.getAttribute("data-i"), 10)); });
+    });
+    el("pz-go").addEventListener("click", playSeq);
+  }
+
   if (TOK) { start(); }
 })();
 </script>
