@@ -511,6 +511,32 @@ body.jnext-on{padding-bottom:86px}
 #santa:hover .tip{opacity:.9}
 @media (prefers-reduced-motion:reduce){#santa{animation:none}}
 
+
+/* ================= عجلة الجوايز + شهادة ================= */
+.wheel-wrap{max-width:440px;margin:0 auto;text-align:center}
+.wheel{position:relative;width:min(76vw,290px);aspect-ratio:1;margin:0 auto 18px;border-radius:50%;
+  background:conic-gradient(#7d1024 0 45deg,#c19a54 45deg 90deg,#5a0f1c 90deg 135deg,#d9b874 135deg 180deg,
+  #7d1024 180deg 225deg,#c19a54 225deg 270deg,#5a0f1c 270deg 315deg,#d9b874 315deg 360deg);
+  box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 0 6px rgba(246,230,189,.16),inset 0 0 0 2px rgba(246,230,189,.5);
+  transition:transform 3.6s cubic-bezier(.15,.9,.12,1)}
+.wheel span{position:absolute;left:50%;top:50%;font-size:.78rem;font-weight:700;color:#2b0f18;
+  width:44%;text-align:center;pointer-events:none}
+.wheel .hub{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);
+  border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e6bd,#c19a54 70%);display:grid;place-items:center;
+  font-size:1rem;color:#7d1024;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.spin-btn{padding:14px 30px;border-radius:999px;font-weight:700;color:#2b0f18;
+  background:linear-gradient(180deg,#f7e3ba,#d9b874 60%,#c19a54);box-shadow:0 14px 30px rgba(217,184,116,.25)}
+.spin-out{margin-top:14px;font-family:"Amiri",serif;font-size:1.15rem;color:var(--rose-2);min-height:2.4em}
+.cert{max-width:440px;margin:0 auto;padding:30px 22px;border-radius:20px;text-align:center;
+  background:linear-gradient(170deg,#fffdf7,#f8ecd6);color:#5a2b38;
+  box-shadow:0 24px 48px rgba(0,0,0,.45),0 0 0 1px rgba(217,184,116,.6)}
+.cert .ct{font-family:"Reem Kufi",serif;font-size:1.35rem;color:#7d1024;margin-bottom:6px}
+.cert .cs{font-size:.8rem;letter-spacing:.18em;color:#a2738a;margin-bottom:16px}
+.cert .names{font-family:"Amiri",serif;font-size:1.5rem;color:#7d1024;margin:10px 0}
+.cert .body2{font-family:"Amiri",serif;font-size:1rem;line-height:2;margin:0 0 16px}
+.cert .seal2{width:64px;height:64px;margin:6px auto 0;border-radius:50%;display:grid;place-items:center;color:#ffe6d0;
+  background:radial-gradient(circle at 35% 30%,#c2324f,#7d1024 72%);box-shadow:0 10px 22px rgba(120,20,40,.4);font-size:.7rem;line-height:1.2}
+
 </style>
 </head>
 <body>
@@ -1882,6 +1908,64 @@ body.jnext-on{padding-bottom:86px}
     d.body.appendChild(b);
     setTimeout(function(){ if (b.parentNode) b.parentNode.removeChild(b); }, 2400);
   });
+})();
+</script>
+
+
+<script>
+/* ================= عجلة الجوايز + شهادة حب ================= */
+(function(){
+  var d = document, P = ["حضن طويل", "بوسة على الجبين", "عشاء بره", "يوم كامل مع بعض", "فاجئيني", "أغنية ليكي", "رحلة صغيرة", "قعدة على البحر"];
+  var sec = d.createElement("section");
+  sec.className = "wrap section"; sec.id = "wheel-sec";
+  var h = '<h2 class="gold">عجلة الجوايز</h2><p class="sub">لفّيها وشوفي جايزتك.</p><div class="wheel-wrap">' +
+          '<div class="wheel" id="wheel"><div class="hub">&#10084;</div></div>' +
+          '<button class="spin-btn" type="button" id="spin-btn">لفّي العجلة</button>' +
+          '<p class="spin-out" id="spin-out"></p></div>';
+  sec.innerHTML = h;
+  var anchor = d.getElementById("nextcd") || d.getElementById("openwhen") || d.getElementById("env-sec");
+  if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor.nextSibling);
+
+  var w = d.getElementById("wheel");
+  var seg = 360 / P.length;
+  P.forEach(function(t, i){
+    var a = i * seg + seg / 2;
+    var sp = d.createElement("span");
+    sp.textContent = t;
+    var rad = (a - 90) * Math.PI / 180;
+    var R = 33;
+    sp.style.left = (50 + R * Math.cos(rad)) + "%";
+    sp.style.top = (50 + R * Math.sin(rad)) + "%";
+    sp.style.transform = "translate(-50%,-50%) rotate(" + (a) + "deg)";
+    w.appendChild(sp);
+  });
+  var rot = 0, spinning = false;
+  var btn = d.getElementById("spin-btn");
+  btn.addEventListener("click", function(){
+    if (spinning) return;
+    spinning = true;
+    var i = (Math.random() * P.length) | 0;
+    var target = 360 * 6 - (i * seg + seg / 2);
+    rot += target;
+    w.style.transform = "rotate(" + rot + "deg)";
+    var out = d.getElementById("spin-out");
+    out.textContent = "بتلف…";
+    setTimeout(function(){
+      out.textContent = "جايزتك: " + P[i] + " 💛";
+      spinning = false;
+    }, 3700);
+  });
+
+  var sec2 = d.createElement("section");
+  sec2.className = "wrap section"; sec2.id = "cert-sec";
+  sec2.innerHTML = '<h2 class="gold">شهادة حب</h2><p class="sub">موثقة بالقلب، ومعتمدة بالحب.</p>' +
+    '<div class="cert"><div class="ct">شهادة حب</div><div class="cs">CERTIFICATE OF LOVE</div>' +
+    '<p class="body2">تشهد هذه الشهادة أن</p>' +
+    '<div class="names">عبدالله &hearts; منجايتي</div>' +
+    '<p class="body2">قلبان اتفقوا على الحب، وقرروا يكملوا مع بعض كل سنة جديدة.<br>سارية من أول يوم ٢٧ فبراير ٢٠٢٤… ومفتوحة المدة.</p>' +
+    '<div class="seal2">معتمدة<br>بالحب</div></div>';
+  var a2 = d.getElementById("wheel-sec");
+  if (a2 && a2.parentNode) a2.parentNode.insertBefore(sec2, a2.nextSibling);
 })();
 </script>
 
