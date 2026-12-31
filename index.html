@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Amiri:wght@400;700&family=Reem+Kufi:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --wine-900:#0c0409; --wine-800:#160710; --wine-700:#240b16; --wine-600:#38101f;
@@ -307,6 +307,79 @@ footer .sig{font-size:1.15rem}
   #hearts{display:none}
   .disc{animation:none}
 }
+
+/* ================= polish: تحفة ================= */
+html{scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent}
+.hero h1,.section h2,.gate-card h1,.secret-btn .t,.stars-cap .ny{font-family:"Reem Kufi","Amiri",serif;letter-spacing:.005em}
+.hero h1{font-weight:600}
+.section h2{font-weight:600;position:relative;display:block}
+.section h2::after{content:"";display:block;width:52px;height:1px;margin:12px auto 0;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.8}
+.gold{background-size:230% 100%;animation:goldShift 8s ease-in-out infinite}
+@keyframes goldShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* scroll progress */
+#pgbar{position:fixed;top:0;left:0;height:2px;width:100%;z-index:35;transform:scaleX(0);transform-origin:100% 50%;
+  background:linear-gradient(90deg,var(--gold),var(--rose));box-shadow:0 0 12px rgba(217,184,116,.5);pointer-events:none}
+
+/* reveal on scroll */
+.js-rv [data-rv]{opacity:0;transform:translate3d(0,22px,0);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js-rv [data-rv].rv-in{opacity:1;transform:none}
+
+/* tap shine + touch hearts canvas */
+#hearts2{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.tap-shine{position:fixed;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;pointer-events:none;z-index:9;
+  background:radial-gradient(circle,rgba(246,230,189,.42),rgba(246,230,189,0) 70%);animation:tapShine .62s ease-out forwards}
+@keyframes tapShine{from{transform:scale(.18);opacity:.95}to{transform:scale(1.7);opacity:0}}
+
+/* counter tick */
+.counter-grid .num.tick{animation:tick .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes tick{0%{transform:translateY(6px) scale(.9);opacity:.35}60%{transform:translateY(0) scale(1.06);opacity:1}100%{transform:none}}
+.counter-grid .cell{transition:box-shadow .4s,border-color .4s}
+.counter-grid .cell:active{box-shadow:0 0 0 1px rgba(217,184,116,.5),0 10px 26px rgba(217,184,116,.16)}
+
+/* heart cards: gold detail + open pop */
+.heart-card{will-change:transform}
+.heart-card .shape path{stroke:rgba(246,230,189,.5);stroke-width:1.2}
+.heart-card.opening{animation:cardPop .45s ease}
+@keyframes cardPop{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:none}}
+
+/* gallery frame details */
+.shot .frame{position:relative;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.shot .frame::after{content:"";position:absolute;inset:5px;border:1px solid rgba(246,230,189,.22);border-radius:14px;pointer-events:none}
+.shot figcaption{transition:color .4s}
+.shot:active .frame{box-shadow:0 26px 54px rgba(0,0,0,.55),0 0 0 1px rgba(246,230,189,.35)}
+
+/* lightbox upgrade */
+#lightbox{transition:opacity .28s}
+#lightbox .lb-bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px;font-size:.82rem;color:var(--gold-2);letter-spacing:.08em;z-index:3}
+#lightbox .lb-x{font-size:1.5rem;line-height:1;color:var(--gold-2);padding:6px 10px}
+#lightbox img{transition:transform .3s cubic-bezier(.2,.7,.2,1);will-change:transform}
+#lightbox img.zoom{transform:scale(2)}
+#lightbox .cap{transition:opacity .3s}
+#lightbox .hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:.7rem;color:rgba(246,230,189,.45)}
+#lightbox .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(246,230,189,.1);border:1px solid rgba(246,230,189,.28);color:var(--gold-2);z-index:3}
+#lightbox .lb-prev{right:10px}
+#lightbox .lb-next{left:10px}
+
+/* vinyl glow pulse */
+.disc{transition:box-shadow .6s}
+.disc.playing{box-shadow:0 26px 60px rgba(0,0,0,.65),inset 0 0 0 1px rgba(217,184,116,.3),0 0 80px rgba(217,184,116,.18)}
+
+/* section soft divider */
+.section{position:relative}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #hearts2{display:none}
+  .gold{animation:none}
+  .js-rv [data-rv]{opacity:1;transform:none;transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -530,11 +603,11 @@ footer .sig{font-size:1.15rem}
 
   /* كلام مخصوص لصورة معيّنة (باسم الصورة المخزّنة) */
   var PER_PHOTO = {
-    "1798753288743-66ab46f2.webp": "بعيون من أحب 😍"
+    "1798753669152-1e35c0b7.webp": "بعيون من أحب 😍"
   };
 
   /* نسخ قديمة مش عايزينها تظهر في الجاليري (من غير ما تتمسح من المكان الخاص) */
-  var HIDDEN = { "1798750807702-bc5575e5.webp": 1 };
+  var HIDDEN = { "1798750807702-bc5575e5.webp": 1, "1798753288743-66ab46f2.webp": 1 };
 
   async function loadContent(){
     var photos = [], texts = {};
@@ -948,5 +1021,264 @@ footer .sig{font-size:1.15rem}
   boot_();
 })();
 </script>
+
+<script>
+/* ================= polish interactions ================= */
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var d = document;
+  var gate = d.getElementById("gate"), app = d.getElementById("app");
+
+  /* ---------- reveal on scroll ---------- */
+  function markReveal(){
+    var sel = [".hero", ".counter", ".section", ".shot", ".heart-card", ".counter-grid .cell",
+               ".vinyl-wrap", ".secret", ".stars-section", "footer .sig"];
+    var els = [];
+    sel.forEach(function(s){ [].forEach.call(d.querySelectorAll(s), function(n){ els.push(n); }); });
+    els.forEach(function(n, i){
+      if (n.hasAttribute("data-rv")) return;
+      n.setAttribute("data-rv", "");
+      n.style.transitionDelay = Math.min(i % 4, 3) * 60 + "ms";
+    });
+    return els;
+  }
+  if (!reduce && "IntersectionObserver" in window){
+    d.documentElement.classList.add("js-rv");
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("rv-in"); io.unobserve(en.target); }
+      });
+    }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+    var watch = function(){
+      var els = markReveal();
+      els.forEach(function(n){
+        if (n.classList.contains("rv-in")) return;
+        var r = n.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.92) n.classList.add("rv-in");
+        else io.observe(n);
+      });
+    };
+    var mo = new MutationObserver(function(){ watch(); });
+    mo.observe(d.body, {childList:true, subtree:true});
+    watch();
+    setTimeout(watch, 900); setTimeout(watch, 2200);
+    var appEl = d.getElementById("app");
+    if (appEl) new MutationObserver(function(){ watch(); }).observe(appEl, {attributes:true, attributeFilter:["hidden"]});
+  }
+
+  /* ---------- scroll progress ---------- */
+  var pg = d.createElement("div"); pg.id = "pgbar"; d.body.appendChild(pg);
+  var rafP = false;
+  function updBar(){
+    rafP = false;
+    var h = d.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? Math.min(1, Math.max(0, window.scrollY / h)) : 0;
+    pg.style.transform = "scaleX(" + p + ")";
+  }
+  window.addEventListener("scroll", function(){ if (!rafP){ rafP = true; requestAnimationFrame(updBar); } }, {passive:true});
+  updBar();
+
+  /* ---------- touch hearts + tap shine + haptics ---------- */
+  var cv = d.createElement("canvas"); cv.id = "hearts2"; cv.setAttribute("aria-hidden","true");
+  d.body.appendChild(cv);
+  var ctx = cv.getContext && cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W = 0, H = 0, ps = [], running = true, COLORS = ["#e2547a","#ff8fa3","#d9b874","#f4c3d0","#b3344f"];
+  function sizeCv(){
+    if (!ctx) return;
+    W = cv.width = Math.floor(window.innerWidth * dpr);
+    H = cv.height = Math.floor(window.innerHeight * dpr);
+    cv.style.width = window.innerWidth + "px";
+    cv.style.height = window.innerHeight + "px";
+  }
+  sizeCv();
+  window.addEventListener("resize", sizeCv);
+  function spawn(x, y, n, spread, up){
+    if (!ctx || reduce) return;
+    for (var i = 0; i < n; i++){
+      var a = Math.random() * Math.PI * 2;
+      var sp = (Math.random() * 0.6 + 0.25) * dpr * (spread || 1);
+      ps.push({
+        x: x * dpr + (Math.random() - 0.5) * 6 * dpr,
+        y: y * dpr + (Math.random() - 0.5) * 6 * dpr,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - (up ? 0.5 : 0) * dpr,
+        s: (Math.random() * 5 + 5) * dpr,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.12,
+        life: 1,
+        dec: 0.012 + Math.random() * 0.012,
+        c: COLORS[(Math.random() * COLORS.length) | 0]
+      });
+    }
+    if (ps.length > 140) ps.splice(0, ps.length - 140);
+    if (!running){ running = true; requestAnimationFrame(loop2); }
+  }
+  function heartPath(c, s){
+    c.beginPath();
+    c.moveTo(0, s * 0.35);
+    c.bezierCurveTo(0, -s * 0.15, -s, -s * 0.2, -s, s * 0.35);
+    c.bezierCurveTo(-s, s * 0.85, -s * 0.4, s * 1.15, 0, s * 1.5);
+    c.bezierCurveTo(s * 0.4, s * 1.15, s, s * 0.85, s, s * 0.35);
+    c.bezierCurveTo(s, -s * 0.2, 0, -s * 0.15, 0, s * 0.35);
+    c.fill();
+  }
+  function loop2(){
+    if (!ctx || !running) return;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = ps.length - 1; i >= 0; i--){
+      var p = ps[i];
+      p.x += p.vx; p.y += p.vy; p.vy += 0.012 * dpr; p.vx *= 0.995; p.rot += p.vr; p.life -= p.dec;
+      if (p.life <= 0 || p.y > H + 40){ ps.splice(i, 1); continue; }
+      ctx.save();
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      ctx.fillStyle = p.c;
+      heartPath(ctx, p.s);
+      ctx.restore();
+    }
+    if (ps.length){ requestAnimationFrame(loop2); } else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+  function shine(x, y){
+    if (reduce) return;
+    var s = d.createElement("div"); s.className = "tap-shine";
+    s.style.left = x + "px"; s.style.top = y + "px";
+    d.body.appendChild(s);
+    setTimeout(function(){ if (s.parentNode) s.parentNode.removeChild(s); }, 640);
+  }
+  var lastTrail = 0;
+  d.addEventListener("pointerdown", function(e){
+    if (e.target.closest("input,textarea")) return;
+    shine(e.clientX, e.clientY);
+    spawn(e.clientX, e.clientY, 7, 1.2, true);
+    if (navigator.vibrate) { try { navigator.vibrate(8); } catch(err){} }
+  }, {passive:true});
+  d.addEventListener("pointermove", function(e){
+    if (reduce) return;
+    if (e.pointerType === "mouse" && e.buttons === 0) return;
+    var now = Date.now();
+    if (now - lastTrail < 70) return;
+    lastTrail = now;
+    spawn(e.clientX, e.clientY, 1, 0.6, true);
+  }, {passive:true});
+
+  /* burst from heart cards when they open */
+  d.addEventListener("click", function(e){
+    var card = e.target.closest && e.target.closest(".heart-card");
+    if (!card) return;
+    card.classList.add("opening");
+    setTimeout(function(){ card.classList.remove("opening"); }, 500);
+    var r = card.getBoundingClientRect();
+    spawn(r.left + r.width / 2, r.top + r.height / 2, 14, 1.6, true);
+  }, true);
+
+  /* ---------- counter tick ---------- */
+  var counter = d.getElementById("counter");
+  if (counter){
+    new MutationObserver(function(muts){
+      muts.forEach(function(m){
+        var n = m.target;
+        if (!n.classList) return;
+        n.classList.remove("tick");
+        void n.offsetWidth;
+        n.classList.add("tick");
+      });
+    }).observe(counter, {subtree:true, characterData:true, childList:true});
+  }
+
+  /* ---------- lightbox: swipe, zoom, counter, arrows ---------- */
+  var lb = d.getElementById("lightbox"), lbImg = d.getElementById("lb-img"), lbCap = d.getElementById("lb-cap");
+  if (lb && lbImg){
+    var bar = d.createElement("div"); bar.className = "lb-bar";
+    var cnt = d.createElement("span"); cnt.className = "lb-count";
+    var x = d.createElement("button"); x.className = "lb-x"; x.type = "button"; x.setAttribute("aria-label","اقفل"); x.textContent = "✕";
+    bar.appendChild(cnt); bar.appendChild(x);
+    lb.appendChild(bar);
+    var hint = d.createElement("div"); hint.className = "hint"; hint.textContent = "اسحب للصوره اللي بعدها · دوس مرتين عشان تزوّم";
+    lb.appendChild(hint);
+
+    function list(){
+      var out = [];
+      [].forEach.call(d.querySelectorAll("#gallery img"), function(im, i){
+        var fig = im.closest("figure");
+        var cap = fig && fig.querySelector("figcaption") ? fig.querySelector("figcaption").textContent : "";
+        out.push({src: im.src, cap: cap});
+      });
+      return out;
+    }
+    var idx = 0;
+    function show(i){
+      var L = list();
+      if (!L.length) return;
+      idx = (i + L.length) % L.length;
+      lbImg.classList.remove("zoom");
+      lbImg.src = L[idx].src;
+      lbCap.textContent = L[idx].cap || "";
+      cnt.textContent = (idx + 1) + " / " + L.length;
+    }
+    x.addEventListener("click", function(ev){ ev.stopPropagation(); lb.classList.remove("open"); });
+    d.addEventListener("keydown", function(ev){
+      if (!lb.classList.contains("open")) return;
+      if (ev.key === "Escape") lb.classList.remove("open");
+      if (ev.key === "ArrowRight") show(idx - 1);
+      if (ev.key === "ArrowLeft") show(idx + 1);
+    });
+    /* keep our index in sync whenever a photo is opened */
+    d.addEventListener("click", function(ev){
+      var im = ev.target;
+      if (im && im.tagName === "IMG" && im.closest("#gallery")){
+        var L = list(), k = 0;
+        for (var i = 0; i < L.length; i++){ if (L[i].src === im.src){ k = i; break; } }
+        setTimeout(function(){ show(k); }, 0);
+      }
+    }, true);
+    /* image tap toggles zoom, backdrop closes (existing handler) */
+    lb.addEventListener("click", function(ev){
+      if (ev.target === lbImg || ev.target.closest(".lb-bar")) ev.stopPropagation();
+      if (ev.target === lbImg) lbImg.classList.toggle("zoom");
+    }, true);
+    var sx = 0, sy = 0, st = 0, moved = false;
+    lb.addEventListener("pointerdown", function(ev){ sx = ev.clientX; sy = ev.clientY; st = Date.now(); moved = false; }, {passive:true});
+    lb.addEventListener("pointermove", function(ev){
+      if (Math.abs(ev.clientX - sx) > 12) moved = true;
+    }, {passive:true});
+    lb.addEventListener("pointerup", function(ev){
+      var dx = ev.clientX - sx, dy = ev.clientY - sy;
+      if (!moved || Math.abs(dx) < 44 || Math.abs(dy) > 70 || Date.now() - st > 900) return;
+      ev.stopPropagation();
+      show(dx < 0 ? idx + 1 : idx - 1);
+    }, true);
+    d.addEventListener("dblclick", function(ev){
+      if (ev.target === lbImg){ lbImg.classList.toggle("zoom"); }
+    });
+  }
+
+  /* ---------- gentle parallax ---------- */
+  if (!reduce){
+    var pEls = [];
+    function collectP(){
+      pEls = [];
+      [].forEach.call(d.querySelectorAll(".disc-wrap,.hero .crown,.section h2,.secret .seal"), function(n){
+        pEls.push({n:n, k: parseFloat(n.getAttribute("data-k") || "0.06")});
+      });
+    }
+    collectP();
+    var rafS = false;
+    window.addEventListener("scroll", function(){
+      if (rafS) return; rafS = true;
+      requestAnimationFrame(function(){
+        rafS = false;
+        var vh = window.innerHeight;
+        pEls.forEach(function(o){
+          var r = o.n.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) return;
+          var c = (r.top + r.height / 2 - vh / 2) / vh;
+          o.n.style.transform = "translate3d(0," + (-c * 18).toFixed(1) + "px,0)";
+        });
+      });
+    }, {passive:true});
+  }
+})();
+</script>
+
 </body>
 </html>
