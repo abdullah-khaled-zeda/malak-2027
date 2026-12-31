@@ -695,7 +695,7 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
         <p class="cover-names"><i>ملك</i> &amp; عبدالله</p>
         <p class="cover-date">١ يناير ٢٠٢٧ · دفتر خاص</p>
         <h1 class="intro-title" style="font-size:1.9rem">كل الحكاية…<br><em>إنّي بحبك</em></h1>
-        <p class="intro-p">سبع صفحات صغيرة. فيهم كلام، وصورنا، وألغاز صغيرة، وسؤال في الآخر.</p>
+        <p class="intro-p">ثمانية عوالم صغيرة. فيهم كلام، وصورنا، وألعاب، وأمنيات، وسؤال في الآخر.</p>
         <button class="btn-main" id="intro-go" type="button">افتحي الدفتر</button>
         <p class="saved" id="open-note"></p>
       </div>
@@ -1164,7 +1164,7 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
     var today = new Date();
     var stamp = today.getFullYear() + "-" + (today.getMonth()+1) + "-" + today.getDate();
     if (!read("dftr_first")) store("dftr_first", stamp);
-    else el("open-note").textContent = "آخر مرة فتحتي الدفتر: " + read("dftr_first");
+    else el("open-note").textContent = "آخر مرة فتحتي الدفتر: " + "\u2066" + read("dftr_first") + "\u2069";
     try {
       var r = await api("/api/photos");
       var d = await r.json().catch(function(){ return {}; });
