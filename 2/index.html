@@ -672,6 +672,14 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
 #h-num{direction:ltr;unicode-bidi:isolate}
 .cd,.cd b{direction:ltr}
 
+.mem{padding:0;overflow:hidden}
+.mem img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s;border-radius:3px;display:block}
+.mem.up img,.mem.done img{opacity:1}
+.mem span{font-size:1.3rem}
+.hseq button{padding:0;overflow:hidden}
+.hseq button img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;opacity:.45;transition:opacity .2s,filter .2s}
+.hseq button.lit img{opacity:1;filter:brightness(1.15)}
+
 </style>
 </head>
 <body>
@@ -1932,20 +1940,29 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
 
   /* ---------------- memory ---------------- */
   function setupMemory(){
-    var EMO = ["❤","🌙","☕","🎈","🎵","🌸"];
     var grid = el("mem-grid"), movesEl = el("mem-moves"), pairsEl = el("mem-pairs");
     var open = [], lock = false, moves = 0, found = 0;
+    var EMO = ["❤","🌙","☕","🎈","🎵","🌸"];
     function build(){
       open = []; lock = false; moves = 0; found = 0;
       movesEl.textContent = "٠"; pairsEl.textContent = "٠ / ٦";
-      var deck = EMO.concat(EMO).map(function(e){ return { e: e, r: Math.random() }; });
-      deck.sort(function(a, b){ return a.r - b.r; });
+      var ph = (state.photos || []), cards = [];
+      if (ph.length >= 6){
+        var idx = [];
+        while (idx.length < 6){ var r = Math.floor(Math.random() * ph.length); if (idx.indexOf(r) < 0) idx.push(r); }
+        idx.forEach(function(i){
+          var c = { img: photoSrc(ph[i].name), key: "p" + i };
+          cards.push(c, { img: c.img, key: c.key });
+        });
+      } else {
+        EMO.forEach(function(e){ cards.push({ e: e, key: e }, { e: e, key: e }); });
+      }
+      cards.sort(function(){ return Math.random() - 0.5; });
       grid.innerHTML = "";
-      deck.forEach(function(c){
+      cards.forEach(function(c){
         var b = document.createElement("button");
-        b.type = "button"; b.className = "mem";
-        b.innerHTML = "<span>" + c.e + "</span>";
-        b.dataset.e = c.e;
+        b.type = "button"; b.className = "mem"; b.dataset.k = c.key;
+        b.innerHTML = c.img ? ('<img src="' + c.img + '" alt="">') : ("<span>" + c.e + "</span>");
         b.addEventListener("click", function(){ flip(b); });
         grid.appendChild(b);
       });
@@ -1956,26 +1973,34 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
       if (open.length === 2){
         moves++; movesEl.textContent = ar(moves);
         var a = open[0], c = open[1];
-        if (a.dataset.e === c.dataset.e){
+        if (a.dataset.k === c.dataset.k){
           a.classList.add("done"); c.classList.add("done");
           open = []; found++;
           pairsEl.textContent = ar(found) + " / ٦";
-          if (found === 6){
-            addPts(20, "memory");
-            toast("كل الجوز اتجمع ❤");
-            burst(14);
-          }
+          if (found === 6){ addPts(20, "memory"); toast("كل الجوز اتجمع ❤"); burst(14); }
         } else {
           lock = true;
-          setTimeout(function(){
-            a.classList.remove("up"); c.classList.remove("up");
-            open = []; lock = false;
-          }, 700);
+          setTimeout(function(){ a.classList.remove("up"); c.classList.remove("up"); open = []; lock = false; }, 750);
         }
       }
     }
     el("mem-reset").addEventListener("click", build);
     build();
+    // لو الصور لسه مجتش، نعيد البناء بيها أول ما توصل
+    var tries = 0;
+    var t = setInterval(function(){
+      tries++;
+      if ((state.photos || []).length >= 6){
+        build(); clearInterval(t);
+        // لغز القلوب كمان بصورنا
+        var hs = [].slice.call(document.querySelectorAll(".hseq button"));
+        var ph = state.photos;
+        hs.forEach(function(btn, i){
+          var p = ph[i % ph.length];
+          if (p) btn.innerHTML = '<img src="' + photoSrc(p.name) + '" alt="">';
+        });
+      } else if (tries > 30) clearInterval(t);
+    }, 500);
   }
 
   /* ---------------- wheel ---------------- */
