@@ -804,6 +804,22 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
 .final p,.letter .ln{line-height:2.05!important;direction:rtl;unicode-bidi:isolate}
 .ask-q,.art-cap p,.sec-sub,.w-sub{direction:rtl;unicode-bidi:isolate}
 
+/* ---------- منع تفكيك الحروف: صفر letter-spacing ---------- */
+*,*::before,*::after{letter-spacing:normal!important;word-spacing:normal!important;font-kerning:normal}
+.gate-title,.gate-seal,.sec-no,.w-no,.pts,.cd b,.num,.cover-date,.play-hero,.tab,.bn span,.hundred .rn,.vault input{letter-spacing:normal!important}
+.gate-title{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:1.9rem;line-height:1.7}
+.gate-seal{font-family:"Reem Kufi",sans-serif}
+.flip .front .t{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:1.06rem;line-height:1.7;unicode-bidi:isolate}
+.flip .back p{unicode-bidi:isolate;line-height:1.95}
+
+/* ---------- القمر بعيد عن العناوين ---------- */
+#scene svg{opacity:.55}
+#scene .vig{background:linear-gradient(180deg,rgba(16,4,9,.86) 0%,rgba(16,4,9,.55) 26%,rgba(16,4,9,.25) 45%,rgba(10,2,6,.85) 100%)}
+#scene .glow1{opacity:.45;top:6%}
+.w-head,.w-sub,.hello{position:relative;z-index:6}
+.w-title{text-shadow:0 2px 14px rgba(10,2,6,.85),0 0 30px rgba(10,2,6,.6)}
+.sec-title{text-shadow:0 2px 12px rgba(10,2,6,.7)}
+
 </style>
 </head>
 <body>
@@ -925,7 +941,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
     <div class="wrap">
       <div class="puzzle">
         <div class="sec-head" style="margin-top:26px"><h2 class="sec-title">لغز القلوب</h2></div>
-        <p class="sec-sub">شوفي القلوب اللي بتولّع بالترتيب، ودوسي عليهم بنفس الترتيب.</p>
+        <p class="sec-sub">شوفي القلوب اللي بتولّع ورا بعض، ودوسي عليهم بنفس الحكاية.</p>
         <div class="hseq" id="hseq">
           <button type="button" data-i="0">♥</button>
           <button type="button" data-i="1">♥</button>
@@ -1152,7 +1168,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
 
   <footer>
     <div class="hrt">♥</div>
-    <div>الصفحة دي ليكي إنتي بس.</div>
+    <div>الصفحة دي ليكي إنتي… وبس.</div>
   </footer>
 </main>
 
@@ -1161,7 +1177,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
   <div class="gate-card">
     <div class="gate-seal">م</div>
     <h1 class="gate-title">حكايتنا</h1>
-    <p class="gate-sub">ثمانية عوالم صغيرة، ومفتاحهم كلمة واحدة.<br>الكلمة بتتحقق على السيرفر، ومفيش حاجة بتتنزّل قبلها.</p>
+    <p class="gate-sub">ثمانية عوالم، كلهم ليكي إنتي.<br>افتحيهم بكلمة بينا… كلمة تعرفها إنتي وأنا.</p>
     <form id="gate-form" autocomplete="off">
       <div class="field" style="margin-bottom:8px">
         <input id="who" type="text" placeholder="اسمك" aria-label="اسمك" autocomplete="off">
@@ -1172,7 +1188,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
       </div>
     </form>
     <p class="gate-err" id="gate-err" role="status"></p>
-    <p class="gate-note">الصور والأغنية مش متخزنين في أي مكان عام.</p>
+    <p class="gate-note">كل حاجة هنا ليكي إنتي… محدش تاني بيشوفها.</p>
   </div>
 </div>
 
@@ -1280,10 +1296,10 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
     errEl.textContent = ""; gateBtn.disabled = true; gateBtn.textContent = "بنفتح…";
     try {
       var t = await login(v);
-      if (!t) { errEl.textContent = "الكلمة مش دي، جرّبي تاني."; passEl.value = ""; passEl.focus(); return; }
+      if (!t) { errEl.textContent = "مش دي يا قلبي… جرّبي تاني."; passEl.value = ""; passEl.focus(); return; }
       setTok(t); passEl.value = "";
       await start();
-    } catch(e) { errEl.textContent = "النت قطع، جرّبي تاني."; }
+    } catch(e) { errEl.textContent = "الدنيا قطعت سلكها شوية… جرّبي تاني."; }
     finally { gateBtn.disabled = false; gateBtn.textContent = "افتحي"; }
   });
 
@@ -1325,7 +1341,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
     grid.innerHTML = "";
     if (!state.photos.length){
       var p = document.createElement("p"); p.className = "muted"; p.style.fontSize = ".85rem";
-      p.textContent = "الصور مش راضية تيجي دلوقتي. جرّبي تحديث الصفحة.";
+      p.textContent = "الصور مستخبية شوية… افتحي الصفحه تاني وهتلاقيها.";
       grid.appendChild(p); el("more-photos").style.display = "none"; return;
     }
     if (lazyObs) { lazyObs.disconnect(); lazyObs = null; }
@@ -2264,8 +2280,8 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
     el("mk-copy").addEventListener("click", function(){
       var txt = el("mk-body").innerText;
       if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){ toast("اتنسخت ❤"); }, function(){ toast("مش عارف أنسخها، علّمي عليها بإيدك"); });
-      } else { toast("علّمي على الكلام بإيدك"); }
+        navigator.clipboard.writeText(txt).then(function(){ toast("اتنسخت ❤"); }, function(){ toast("مش عارف أنسخها… خديها بإيدك يا حبيبتي."); });
+      } else { toast("خدي الكلام بإيدك يا قلبي."); }
     });
   }
 
@@ -2389,7 +2405,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
         a.click();
         addPts(15, "cert");
         toast("نزّلت الشهادة ❤");
-      } catch(e){ toast("مش عارف أنزّلها، جرّبي من براوزر تاني"); }
+      } catch(e){ toast("الشهادة محتاجة تتحفظ من إيدك… جرّبي تاني."); }
     });
   }
 
@@ -2413,7 +2429,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
       ph.addEventListener("click", function(){
         if (au.paused){
           au.play().then(function(){ ph.classList.add("on"); ph.querySelector(".ph-ic").textContent = "❚❚"; ph.lastChild.textContent = " وقّفي الأغنية"; })
-            .catch(function(){ toast("المتصفح منع التشغيل — دوسي تاني"); });
+            .catch(function(){ toast("محتاجة دوسة منك يا قلبي… دوسي تاني."); });
         } else {
           au.pause(); ph.classList.remove("on"); ph.querySelector(".ph-ic").textContent = "▶"; ph.lastChild.textContent = " شغّلي أغنيتنا";
         }
@@ -2454,8 +2470,8 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
           '<linearGradient id="scHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#380f1f"/><stop offset="100%" stop-color="#1c0509"/></linearGradient>' +
         '</defs>' +
         '<rect width="390" height="844" fill="url(#scSky)"/>' +
-        '<circle cx="300" cy="150" r="120" fill="url(#scMoon)" opacity=".5"/>' +
-        '<circle cx="300" cy="150" r="34" fill="#ffeef4" opacity=".92"/>' +
+        '<circle cx="318" cy="232" r="104" fill="url(#scMoon)" opacity=".32"/>' +
+        '<circle cx="318" cy="232" r="26" fill="#ffeef4" opacity=".55"/>' +
         '<g fill="#fff" opacity=".55">' +
           '<circle cx="60" cy="90" r="1.4"/><circle cx="120" cy="58" r="1.1"/><circle cx="196" cy="120" r="1.3"/>' +
           '<circle cx="250" cy="60" r="1"/><circle cx="330" cy="230" r="1.2"/><circle cx="40" cy="200" r="1.1"/>' +
