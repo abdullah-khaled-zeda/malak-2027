@@ -812,6 +812,83 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
 .flip .front .t{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:1.06rem;line-height:1.7;unicode-bidi:isolate}
 .flip .back p{unicode-bidi:isolate;line-height:1.95}
 
+/* ---------- القمر بعيد عن العناوين ---------- */
+#scene svg{opacity:.55}
+#scene .vig{background:linear-gradient(180deg,rgba(16,4,9,.86) 0%,rgba(16,4,9,.55) 26%,rgba(16,4,9,.25) 45%,rgba(10,2,6,.85) 100%)}
+#scene .glow1{opacity:.45;top:6%}
+.w-head,.w-sub,.hello{position:relative;z-index:6}
+.w-title{text-shadow:0 2px 14px rgba(10,2,6,.85),0 0 30px rgba(10,2,6,.6)}
+.sec-title{text-shadow:0 2px 12px rgba(10,2,6,.7)}
+
+/* ---------- ترتيب: مفيش تداخل ولا قص ---------- */
+.world{padding-top:96px!important}
+.hello{margin:0 auto 22px!important;line-height:1.8!important}
+.cover-card{padding:26px 22px 24px!important;margin-top:4px}
+.intro-title{font-size:1.72rem!important;line-height:1.75!important;padding:0 4px;overflow-wrap:break-word;word-break:normal}
+.cover-names{font-size:1.34rem!important}
+.wrap{padding-left:22px!important;padding-right:22px!important}
+.w-head,.w-sub{padding-left:22px;padding-right:22px}
+#flipcount,.flip-count{position:relative;z-index:4;display:block;margin:10px 0 16px!important;font-size:.84rem!important;
+  color:#ffc2d6!important;line-height:1.8}
+.reasons{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.flip{height:140px!important}
+.flip .front{background:linear-gradient(165deg,#4d1328,#340d1c)!important;border:1px solid rgba(255,186,208,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.45)}
+.flip .back{background:linear-gradient(160deg,#fff4ea,#fbe3d4)!important;border:1px solid rgba(0,0,0,.12);
+  box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.flip .front .t{color:#ffe3ec!important}
+.flip .front .n{color:#ff8fb0!important}
+.flip .front .tap{color:#ffb3cc!important}
+.flip .back p{color:#4a2a2c!important;font-size:.85rem}
+#scene .glow1{opacity:.25}
+#scene .glow2{opacity:.3}
+.w-title,.sec-title,.intro-title,.cover-names,h1,h2,h3{overflow-wrap:break-word;word-break:normal;hyphens:none}
+
+/* ---------- الفيونكة مش فوق العنوان ---------- */
+.w-head{display:flex;align-items:center;gap:8px}
+.w-head .bow{display:none!important}
+.w-title{position:relative;z-index:7}
+.w-no{position:relative;z-index:7}
+.hello{margin-bottom:26px!important}
+.cover-card{margin-top:10px!important}
+
+/* ---------- مسافات البداية ---------- */
+.intro-p{margin:14px 0 22px!important;line-height:2!important}
+.btn-main{margin-top:6px;display:inline-block}
+.cover-date{margin:8px 0 16px!important}
+.saved{margin:16px 0 0!important}
+.play-hero{margin-top:24px!important}
+
+/* ---------- كروت التفاعلات الجديدة ---------- */
+.xcard{margin-top:16px}
+.whisper-out,.poem,.thanks,.letter-box{margin-top:12px;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  border:1px solid rgba(255,186,208,.2);border-radius:10px;padding:16px;font-family:"Reem Kufi",sans-serif;
+  font-size:1.06rem;line-height:2;color:#ffe3ec;min-height:56px;transition:opacity .22s,transform .22s;direction:rtl;unicode-bidi:isolate}
+.whisper-out.out,.poem.out,.thanks.out,.letter-box.out{opacity:0;transform:translateY(6px)}
+.poem{display:none}
+.poem.show{display:block}
+.poem p,.thanks p,.letter-box p{margin:0 0 10px;font-size:.98rem;line-height:2.05}
+.poem p:last-child,.thanks p:last-child,.letter-box p:last-child{margin-bottom:0}
+.choices{display:flex;flex-direction:column;gap:9px;margin-top:6px}
+.choice{text-align:right;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,186,208,.18);border-radius:10px;padding:13px 14px;transition:border-color .2s,background .2s}
+.choice .cq{display:block;font-size:.86rem;line-height:1.9;color:#f0d6dd}
+.choice .ca{display:none;font-family:"Reem Kufi",sans-serif;font-size:.95rem;color:#ff8fb0;margin-top:6px}
+.choice.on{border-color:rgba(255,79,134,.7);background:rgba(255,79,134,.12)}
+.choice.on .ca{display:block}
+.pulse-wrap{text-align:center;padding:8px 0 4px}
+#pulse{width:88px;height:88px;border-radius:50%;font-size:2rem;color:#ff4f86;
+  background:radial-gradient(circle at 40% 35%,rgba(255,143,176,.35),rgba(255,79,134,.12));
+  border:1px solid rgba(255,143,176,.5);box-shadow:0 0 26px rgba(255,79,134,.35);transition:transform .12s}
+#pulse.beat{animation:pbeat .45s ease}
+@keyframes pbeat{0%{transform:scale(1)}35%{transform:scale(1.16)}70%{transform:scale(.97)}100%{transform:scale(1)}}
+.pulse-num{margin-top:10px;font-family:"Kufam",sans-serif;font-size:.9rem;color:#ffd9e4}
+.pulse-num b{font-size:1.2rem;color:#ff8fb0}
+.pulse-msg{font-size:.82rem;color:#e6c9d1;margin:8px 0 0;line-height:1.9}
+.ashiq-line{font-family:"Reem Kufi",sans-serif;font-size:1.05rem;line-height:2;color:#ffe3ec;margin:6px 0 12px;
+  transition:opacity .22s;direction:rtl;unicode-bidi:isolate}
+.ashiq-line.out{opacity:0}
+
 </style>
 </head>
 <body>
@@ -2434,6 +2511,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
     }
     setupScene();
     setupBows();
+    setupExtras();
     var tb = el("topbar"), bn = el("botnav");
     if (tb) tb.classList.add("on");
     if (bn) bn.classList.add("on");
@@ -2462,8 +2540,8 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
           '<linearGradient id="scHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#380f1f"/><stop offset="100%" stop-color="#1c0509"/></linearGradient>' +
         '</defs>' +
         '<rect width="390" height="844" fill="url(#scSky)"/>' +
-        '<circle cx="300" cy="150" r="120" fill="url(#scMoon)" opacity=".5"/>' +
-        '<circle cx="300" cy="150" r="34" fill="#ffeef4" opacity=".92"/>' +
+        '' +
+        '' +
         '<g fill="#fff" opacity=".55">' +
           '<circle cx="60" cy="90" r="1.4"/><circle cx="120" cy="58" r="1.1"/><circle cx="196" cy="120" r="1.3"/>' +
           '<circle cx="250" cy="60" r="1"/><circle cx="330" cy="230" r="1.2"/><circle cx="40" cy="200" r="1.1"/>' +
@@ -2522,6 +2600,341 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
     if (!w) return;
     w.addEventListener("input", function(){ var v = (w.value || "").trim(); if (v) store("dftr_who", v); });
   })();
+
+  /* ============================================================
+     extras — همسة / لو خيروني / قصيدة / شكراً لأنك / نبض + كلام حب كتير
+     ============================================================ */
+  var MORE_QUOTES = [
+    "أنا مش بحبك عشان إنتي حلوة، بحبك عشان الدنيا معاكي بقت أسهل.",
+    "لو الحب بيتقاس بالثواني، أنا بحبك من أول ثانية وقفت فيها قدامك.",
+    "إنتي مش حاجة في يومي، إنتي اليوم كله.",
+    "بحبك بحب اللي بيخاف يخسر، وبحبك بحب اللي عارف إنه مش هيخسر.",
+    "قلبي معاكي زي البيت اللي بابه مفتوح على طول.",
+    "إنتي السبب إن كلمة «بكرة» بقت حلوة.",
+    "أنا عايز أعيش كل حاجة معاكي، حتى الحاجات التافهة.",
+    "بحبك بطريقة هادية، بس ثابتة زي الجبل.",
+    "كل مرة أشوفك، أعرف من جديد إني اخترت صح.",
+    "إنتي الحاجة الوحيدة اللي مش بحتاج أفكر فيها، بحبها وخلاص.",
+    "لو في حاجة بحبها أكتر من صوتك، مش لاقيها.",
+    "معاكي أنا بنسى إني كنت تعبان.",
+    "أنا مش بحتاج مناسبة عشان أقولك إني بحبك.",
+    "إنتي أرق حاجة حصلت في حياتي، وأقوى حاجة كمان.",
+    "بحبك وأنا ساكت، وبحبك وأنا بتكلم، وبحبك وأنا نايم.",
+    "لو قلبي بيتكلم، كان قعد يحكيلك عنك اليوم كله.",
+    "إنتي مش نصيبي، إنتي اختياري كل يوم من جديد.",
+    "في حضنك بحس إن الدنيا مش مستعجلة.",
+    "إنتي الحاجة الحلوة اللي بتحصل في يوم وحش.",
+    "أنا بحبك أكتر من أمس، وأقل من بكرة.",
+    "كل حاجة حلوة في حياتي ليها علاقة بيكي.",
+    "إنتي مش بس حبيبتي، إنتي البيت.",
+    "لو رجع الزمن، هرجع لنفس اللحظة اللي شفتك فيها.",
+    "قلبي عنده عنوان واحد، وإنتي ساكنة فيه.",
+    "إنتي السبب إن قلبي بقى بيحس أكتر.",
+    "بحبك زي ما بتحب القهوة الصبح: من غيرها اليوم مش بيكمل.",
+    "إنتي أجمل غلطة في حساباتي، وأحلى حاجة حسبتها صح.",
+    "أنا معاكي بحس إني في مكاني الصح.",
+    "إنتي الكلمة الحلوة اللي بقولها لنفسي قبل ما أنام.",
+    "بحبك حب مش محتاج سبب، وكل سبب بيزيده.",
+    "إنتي الحاجة اللي بختارها كل يوم وأنا واثق.",
+    "معاكي حتى السكوت بيبقى كلام.",
+    "أنا عايز أعيش عشان أشوف ضحكتك كل يوم.",
+    "إنتي اللي بتعملي العادي يبقى حلو.",
+    "قلبي معاكي، ولو الدنيا كلها مشيت عكسنا.",
+    "بحبك حب كبير، مش هيعرف يوصفه كلام.",
+    "إنتي أول حاجة بحبها في يومي وآخر حاجة بقولها لنفسي.",
+    "أنا بحبك أكتر من أي حاجة كتبتها، وأكتر من اللي هكتبه.",
+    "معاكي أنا أحسن نسخة من نفسي.",
+    "إنتي الحب اللي كنت فاكره مش موجود."
+  ];
+  var MORE_FLIRTS = [
+    "إنتي حاجة واحدة بس ناقصة في الدنيا: إنك تبقى جنبي دلوقتي.",
+    "لو الحب شغلانة، كنت بقت مدير عام على قلبك.",
+    "قلبي عامل زي التليفون: بيشحن أول ما يشوف اسمك.",
+    "لو في مسابقة «أحلى ضحكة»، كنت هعملهم إنتي وهنسحب.",
+    "أنا مش بحبك عشان حاجة، بحبك وخلاص.",
+    "إنتي بتعملي حاجة غريبة: بتخلي الشاي العادي طعمه حلو.",
+    "خدي بالك: قلبي بقى مكان مزدحم، كله فيكي.",
+    "أنا عارف إنك بتقراي ده وبتضحكي، وده اللي بخليني أكتب.",
+    "لو كان في جواب للسؤال «إنتي إيه بالنسبالي»، كان الجواب: كل حاجة.",
+    "إنتي الحاجة الوحيدة اللي بتحصل وأنا مش زعلان إني استنيتها.",
+    "قلبي بيقول اسمك، وأنا بسمعه وبسكت.",
+    "إنتي زي الواي فاي: من غيرك مفيش اتصال.",
+    "لو حبي كان بيتباع، كنت بقت أغنى واحد في الدنيا من غير ما أبيع.",
+    "أنا مش بحبك عشان إنتي أحلى واحدة، بحبك عشان إنتي إنتي.",
+    "كل مرة بتكلميني، بحس إن اليوم ابتدى من جديد.",
+    "إنتي الحاجة اللي بكتبها في الرسالة وبمسحها عشان أخاف.",
+    "لو قلبي عنده كاميرا، كان كل صوره فيكي.",
+    "بحبك لدرجة إني بقيت بضحك لوحدي في الشارع.",
+    "إنتي السبب إن أغنية سمعتها مرة بقيت بسمعها كل يوم.",
+    "أنا عايز أبقى الشخص اللي تفتكريه لما تسمعي «حبيبي».",
+    "إنتي حاجة حلوة في دنيا وحشة، وده مش سهل.",
+    "لو الدنيا بتدي جوايز، كنت خدت جايزة «أحلى اختيار».",
+    "قلبي مش بيقولك «بحبك» كتير، بس بيفكرها على طول.",
+    "إنتي زي المطر: بتوصل من غير ميعاد وبتخلي كل حاجة أحلى.",
+    "أنا بحبك بطريقة مبالغ فيها شوية، ومش ناوي أهدّي.",
+    "إنتي بتخليني أقول كلام مش عارف أقوله لحد تاني.",
+    "لو في زر «أرجع للحظة»، هدوس على أول مرة شوفتك.",
+    "إنتي الحاجة الوحيدة اللي بتمنى ما تنتهيش.",
+    "أنا بحبك مش عشان محتاجك، بحبك عشان بختارك.",
+    "إنتي أحلى حاجة كتبها القدر في صفحتي."
+  ];
+  var ASHQ = [
+    "إنتي العشق اللي مش بيحتاج إثبات، بحبك وبس.",
+    "أنا مغرم بيكي لدرجة إني بقيت أخاف على اللحظة اللي إنتي فيها.",
+    "عشقك في قلبي زي النار الهادفة: دافية ومش بتطفي.",
+    "بحبك حب اللي عارف إنه مش هيلاقي زيك تاني.",
+    "إنتي الهوى كله، وأنا مبسوط إني وقعت فيه.",
+    "غرامك عندي مش كلام، ده حاجة بحسها في صدري.",
+    "أنا عاشق فيكي حتى التفاصيل اللي محدش بيشوفها.",
+    "بحبك حب بيزيد كل ما أفكر فيكي، وبتفكر فيكي كتير.",
+    "إنتي العشق اللي بيمسك القلب من غير ما يشد.",
+    "غرامي بيكي مش بيتغير مع الوقت، بيزيد بس."
+  ];
+
+
+  /* ---------- أسماء الدلع ---------- */
+  var NICK = ["بطابيطو", "منجايتي", "لولو", "ملوكتي", "بنتي", "كتكوتي", "شطوره", "ام عشق", "بطابيطو السكر", "نور عين بابا", "نونتي"];
+  function nick(){ return NICK[Math.floor(Math.random() * NICK.length)]; }
+  function withNick(t){ return t + " يا " + nick(); }
+  var MORE_LETTERS = [
+    "بطابيطو، أنا مش عارف أبدأ منين، بس عارف إن قلبي كله ليكي. إنتي الحاجة الحلوة اللي بتحصل في يومي من غير ميعاد.",
+    "منجايتي، كل مرة بفتكر ضحكتك بحس إن الدنيا بقت أهدى. إنتي الأمان اللي كنت بدور عليه.",
+    "لولو، أنا بحبك بطريقة مبالغ فيها، ومش ناوي أهدّي. إنتي أحلى حاجة في الحكاية دي.",
+    "ملوكتي، إنتي ملكة على قلب مفيش فيه حد تاني. وأنا مبسوط إني اخترتك.",
+    "بنتي، إنتي أجمل غلطة في حساباتي، وأحلى حاجة حسبتها صح.",
+    "كتكوتي، صوتك أول حاجة بحبها في الصبح، وآخر حاجة بفتكرها بالليل.",
+    "شطوره، إنتي بتعملي حاجات صعبة كأنها سهلة، وأنا فخور بيكي أكتر من أي حد.",
+    "ام عشق، العشق ده كله ليكي إنتي، ومحدش ليه فيه نصيب.",
+    "بطابيطو السكر، إنتي حلاوة اليوم كله، وأنا مدمن.",
+    "نور عين بابا، الدنيا بقت منورة من يوم ما دخلتي حياتي، وأنا مش عايز النور ده يطفي أبدًا.",
+    "نور عين بابا، أنا بحبك حب هادي وثابت، ومش محتاج دليل.",
+    "نونتي، إنتي الحتة الحلوة في يومي، وأنا بحبك من غير أي شرط.",
+    "بطابيطو، لو الحب بيتقاس بالثواني، أنا بحبك من أول ثانية.",
+    "منجايتي، أنا مش بحبك عشان حاجة، بحبك وخلاص، وده أصعب حاجة تتشرح.",
+    "لولو، قلبك الكبير ده هو اللي خلاني أطمن إن في حد في الدنيا دي بيحب بجد.",
+    "ملوكتي، كل حاجة حلوة في حياتي ليها علاقة بيكي.",
+    "بنتي، إنتي السبب إن كلمة «بكرة» بقت حلوة.",
+    "كتكوتي، معاكي حتى السكوت بيبقى كلام.",
+    "شطوره، أنا معاكي بحس إني في مكاني الصح.",
+    "ام عشق، غرامك في قلبي زي النار الهادية: دافية ومش بتطفي.",
+    "بطابيطو السكر، أنا عايز أعيش عشان أشوف ضحكتك كل يوم.",
+    "بطابيطو، إنتي الحاجة الوحيدة اللي مش بحتاج أفكر فيها.",
+    "منجايتي، في حضنك بحس إن الدنيا مش مستعجلة.",
+    "لولو، لو خيروني بين الدنيا كلها وبينك، هختار إنتي وأسيب الدنيا تتصرف.",
+    "ملوكتي، إنتي الحب اللي كنت فاكره مش موجود.",
+    "بنتي، كل مرة بشوفك بعرف من جديد إني اخترت صح.",
+    "كتكوتي، إنتي أحلى حاجة كتبها القدر في صفحتي.",
+    "شطوره، أنا بحبك حب كبير، مش هيعرف يوصفه كلام.",
+    "ام عشق، إنتي العشق اللي مش بيحتاج إثبات.",
+    "بطابيطو السكر، أنا ليكي وده أصدق سطر كتبته.",
+    "بطابيطو، لو في زر «أرجع للحظة»، هدوس على أول مرة شوفتك.",
+    "منجايتي، إنتي مش بس حبيبتي، إنتي البيت.",
+    "لولو، أنا بحبك أكتر من أمس، وأقل من بكرة."
+  ];
+
+  /* ---------- كروت التفاعلات ---------- */
+  function extraCard(title, sub, bodyHTML){
+    var d = document.createElement("div");
+    d.className = "game xcard";
+    d.innerHTML = '<h3><span class="bow">' + BOW + '</span> ' + title + '</h3>' +
+      '<p class="g-sub">' + sub + '</p>' + bodyHTML;
+    return d;
+  }
+
+  /* ---------- همسة ---------- */
+  var WHISPERS = {
+    "ا": ["أحبك", "أنا ليكي", "أول حب", "إنتي كل حاجة"],
+    "ب": ["بحبك", "بيتي إنتي", "بتوحشيني", "باقي معاكي"],
+    "ت": ["تعبان من غيرك", "تيجي نعيش", "تاني إنتي", "تحت جلدك قلبي"],
+    "ح": ["حبيبي إنتي", "حكايتي معاكي", "حضنك وطني", "حاجة حلوة"],
+    "خ": ["خليكي جنبي", "خدت قلبي", "خوفي عليكي حب"],
+    "د": ["دقات قلبي اسمها إنتي", "دوبت في حبك"],
+    "ر": ["روحي إنتي", "راضي بيكي", "ربنا يجمعنا"],
+    "س": ["ساكنة في قلبي", "سكتي بتحكي", "سلامك يطمني"],
+    "ش": ["شايفك في كل حاجة", "شوقي ليكي كبير"],
+    "ص": ["صباحك حب", "صدقيني بحبك"],
+    "ع": ["عيني عليكي", "عشقك في دمي", "عمري كله ليكي"],
+    "غ": ["غرامك في قلبي", "غيرك مش عايز"],
+    "ف": ["فداك عمري", "فاكر أول مرة"],
+    "ق": ["قلبي ليكي", "قربك جنة"],
+    "ك": ["كل حاجة إنتي", "كنت مستنيكي"],
+    "ل": ["لو الدنيا ليكي", "ليكي وحدك"],
+    "م": ["معاكي الدنيا أحلى", "مشتاقلك", "مفيش غيرك"],
+    "ن": ["نصي التاني", "نفسي أشوفك"],
+    "ه": ["هواك في صدري", "هفضل أحبك"],
+    "و": ["وعد مني", "وحشتيني"],
+    "ي": ["يا حبيبتي", "ياما حبيتك"]
+  };
+  function setupWhisper(host){
+    var c = extraCard("همسة", "اكتبي حرف واحد… وأنا أطلعلك منه كلمة حب.",
+      '<div class="wishbox"><input id="wh-in" maxlength="2" placeholder="حرف واحد" aria-label="حرف"><button id="wh-go" type="button">اهمسي</button></div>' +
+      '<div class="whisper-out" id="wh-out">…</div>');
+    host.appendChild(c);
+    function go(){
+      var v = (el("wh-in").value || "").trim();
+      if (!v) { el("wh-in").focus(); return; }
+      var ch = v[0].replace(/[أإآ]/, "ا");
+      var list = WHISPERS[ch] || ["بحبك… حتى لو الحرف مش في القاموس"];
+      var pick = list[Math.floor(Math.random() * list.length)];
+      var out = el("wh-out");
+      out.classList.add("out");
+      setTimeout(function(){ out.textContent = pick; out.classList.remove("out"); }, 200);
+      addPts(3, "whisper" + ch);
+    }
+    el("wh-go").addEventListener("click", go);
+    el("wh-in").addEventListener("keydown", function(e){ if (e.key === "Enter") go(); });
+  }
+
+  /* ---------- لو خيروني ---------- */
+  var CHOICES = [
+    ["لو خيروني بين الدنيا كلها وبينك… هختار إنتي وأسيب الدنيا تتصرّف.", "الدنيا"],
+    ["لو خيروني بين النوم وحكاية منك… هسيب النوم يصحى لوحده.", "النوم"],
+    ["لو خيروني بين القهوة الصبح وبين صوتك… هشرب صوتك.", "القهوة"],
+    ["لو خيروني بين يوم طويل معاكي ويوم قصير من غيرك… مش محتاج أفكر.", "الأيام"],
+    ["لو خيروني بين أعيش حب من أول وجديد أو أكمل حبنا… أكمل معاكي.", "حب جديد"]
+  ];
+  function setupChoices(host){
+    var c = extraCard("لو خيروني", "دوسي على كارت واعرفي أنا هختار إيه.",
+      '<div class="choices" id="choices"></div>');
+    host.appendChild(c);
+    var box = el("choices");
+    CHOICES.forEach(function(pair, i){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "choice";
+      b.innerHTML = '<span class="cq">' + esc(pair[0]) + '</span><span class="ca">هختارك إنتي ❤</span>';
+      b.addEventListener("click", function(){
+        b.classList.toggle("on");
+        addPts(2, "choice" + i);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- قصيدة بتتولد ---------- */
+  function setupPoem(host){
+    var c = extraCard("قصيدة بتتولد", "اكتبي اسمك… والقصيدة تولد لوحدها.",
+      '<div class="wishbox"><input id="po-name" value="ملك" placeholder="اسمها" aria-label="الاسم"><button id="po-go" type="button">اكتبيها</button></div>' +
+      '<div class="poem" id="po-out"></div>');
+    host.appendChild(c);
+    var FIRST = ["يا {n}،", "{n} يا حبيبتي،", "يا {n} يا أجمل حاجة،", "{n}، يا نور عيني،"];
+    var L2 = [
+      "قلبي بيتكلم وإنتي السكة اللي بيمشي فيها.",
+      "أنا بحبك بطريقة مش عارف أشرحها، وده أحلى حاجة فيها.",
+      "لو الحب ليه لون، كان لون عيونك وقت الضحك.",
+      "كل مرة بشوفك، الدنيا بتعدّل نفسها.",
+      "إنتي الحاجة اللي بستناها كل يوم من غير ملل."
+    ];
+    var L3 = [
+      "والنهاردة، وأنا بكتب، عرفت إن الحب مش كلام، الحب إني أفضل جنبك.",
+      "ومهما الأيام تعدّي، أنا هفضل أختارك في كل مرة.",
+      "أنا مش عايز حاجة من الدنيا غير إني أشوفك مبسوطة.",
+      "خليكي فاكرة: كل حاجة حلوة في حياتي بدأت منك.",
+      "قلبي عنده عادة وحشة: بيفتكرك في كل وقت."
+    ];
+    var L4 = [
+      "بحبك… وأنا مش عايز أقولها كتير عشان متبقاش كلمة عادية.",
+      "إنتي البيت اللي برجع له مهما بعدت.",
+      "أنا ليكي، وده أصدق سطر كتبته.",
+      "كل سنة وإنتي حبيبتي، وكل يوم وإنتي أحلى.",
+      "لو كان في أجمل نهاية، هتكون وإنتي جنبي."
+    ];
+    function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+    el("po-go").addEventListener("click", function(){
+      var n = (el("po-name").value || "ملك").trim();
+      var lines = [pick(FIRST).replace(/\{n\}/g, n), pick(L2), pick(L3), pick(L4)];
+      el("po-out").innerHTML = lines.map(function(l){ return "<p>" + esc(l) + "</p>"; }).join("");
+      el("po-out").classList.add("show");
+      addPts(8, "poem");
+    });
+  }
+
+  /* ---------- شكراً لأنك ---------- */
+  function setupThanks(host){
+    var c = extraCard("شكراً لأنك", "اكتبي انت وهو… والكلام يتولد لوحده.",
+      '<div class="wishbox"><input id="th-1" placeholder="إنتي… (مثال: سمعاني)" aria-label="إنتي"><input id="th-2" placeholder="وأنا… (مثال: بحبك)" aria-label="وأنا"><button id="th-go" type="button">قوّلي</button></div>' +
+      '<div class="thanks" id="th-out"></div>');
+    host.appendChild(c);
+    el("th-go").addEventListener("click", function(){
+      var a = (el("th-1").value || "بتفضلي جنبي").trim();
+      var b = (el("th-2").value || "بحبك أكتر").trim();
+      el("th-out").innerHTML = "<p>شكرًا لأنك " + esc(a) + "… وأنا مقابلها " + esc(b) + ".</p>" +
+        "<p>شكرًا على كل مرة كنتي فيها أقرب من أي حد، وأنا عارف إن ده مش سهله.</p>";
+      el("th-out").classList.add("show");
+      addPts(5, "thanks");
+    });
+  }
+
+  /* ---------- نبض ---------- */
+  function setupPulse(host){
+    var c = extraCard("نبض", "دوسي على القلب… وشوفي النبض بيوصل فين.",
+      '<div class="pulse-wrap"><button id="pulse" type="button" aria-label="نبض">❤</button>' +
+      '<div class="pulse-num"><b id="pulse-n">٠</b> نبضة</div><p class="pulse-msg" id="pulse-msg">كل نبضة ليها اسم.</p></div>');
+    host.appendChild(c);
+    var n = 0;
+    var MSGS = {
+      10: "قلبي بدأ يلاحظ.", 25: "دلوقتي بقى بيسمعك.", 50: "النغمة بقت أسرع.",
+      77: "ده اسمك بيلف في دمي.", 100: "مية نبضة… وكلهم ليكي."
+    };
+    el("pulse").addEventListener("click", function(){
+      n++;
+      el("pulse-n").textContent = ar(n);
+      var b = el("pulse");
+      b.classList.remove("beat"); void b.offsetWidth; b.classList.add("beat");
+      if (MSGS[n]) el("pulse-msg").textContent = MSGS[n];
+      if (n === 100){ addPts(20, "pulse100"); burst(14); }
+      else if (n % 10 === 0) addPts(2, "pulse" + n);
+    });
+  }
+
+  function setupLetters(host){
+    var c = extraCard("رسايل ليكي", "رسالة من القلب كل مرة، باسم من أسمائك.",
+      '<div class="letter-box" id="lt-out"><p>' + esc(MORE_LETTERS[0]) + '</p></div>' +
+      '<button class="g-btn" id="lt-go" type="button">رسالة تانية</button>');
+    host.appendChild(c);
+    var i = 0;
+    el("lt-go").addEventListener("click", function(){
+      i = (i + 1) % MORE_LETTERS.length;
+      var o = el("lt-out");
+      o.classList.add("out");
+      setTimeout(function(){ o.innerHTML = "<p>" + esc(MORE_LETTERS[i]) + "</p>"; o.classList.remove("out"); }, 220);
+      addPts(3, "letter" + i);
+    });
+  }
+
+  function setupExtras(){
+    MORE_QUOTES = MORE_QUOTES.concat(MORE_QUOTES.map(withNick)).concat(MORE_LETTERS.slice(0, 10).map(function(t){ return t; }));
+    MORE_FLIRTS = MORE_FLIRTS.concat(MORE_FLIRTS.map(function(t){ return t + " يا " + nick(); }));
+    QUOTES = QUOTES.concat(MORE_QUOTES);
+    FLIRTS = FLIRTS.concat(MORE_FLIRTS);
+    var w6 = document.querySelector("#w6 .wrap");
+    var w5 = document.querySelector("#w5 .wrap");
+    if (w6){
+      setupWhisper(w6);
+      setupChoices(w6);
+      setupPoem(w6);
+      setupThanks(w6);
+      setupLetters(w6);
+    }
+    if (w5) setupPulse(w5);
+    // كلام عشق: نضيفه لقائمة السطور
+    var w3 = document.querySelector("#w3 .wrap");
+    if (w3 && typeof ASHQ !== "undefined"){
+      var g = document.createElement("div");
+      g.className = "game ashiq";
+      g.innerHTML = '<h3><span class="bow">' + BOW + '</span> كلام عشق</h3><p class="g-sub">سطر جديد كل مرة، من القلب للقلب.</p>' +
+        '<p class="ashiq-line" id="ashq-line">' + esc(ASHQ[0]) + '</p>' +
+        '<button class="g-btn" id="ashq-go" type="button">قوليلي تاني</button>';
+      w3.appendChild(g);
+      var ai = 0;
+      el("ashq-go").addEventListener("click", function(){
+        ai = (ai + 1) % ASHQ.length;
+        var t = el("ashq-line");
+        t.classList.add("out");
+        setTimeout(function(){ t.textContent = ASHQ[ai]; t.classList.remove("out"); }, 200);
+        addPts(2, "ashq" + ai);
+      });
+    }
+  }
 
   if (TOK) { start(); }
 })();
