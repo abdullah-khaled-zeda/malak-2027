@@ -680,6 +680,111 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
 .hseq button img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;opacity:.45;transition:opacity .2s,filter .2s}
 .hseq button.lit img{opacity:1;filter:brightness(1.15)}
 
+
+/* ============================================================
+   design pass — عمق، تايبوجرافي، مشهد خلفي
+   ============================================================ */
+:root{--glass-a:rgba(255,255,255,.10);--glass-b:rgba(255,255,255,.02);--edge:rgba(255,186,208,.20)}
+html{font-size:16.5px}
+body{font-size:1rem;line-height:1.95}
+h1,h2,h3,.w-title,.sec-title{font-weight:700;letter-spacing:-.01em}
+.w-title{font-size:1.95rem;line-height:1.35;margin:0}
+.w-head{gap:10px;margin-bottom:4px}
+.w-no{font-size:.82rem;opacity:.9}
+.w-sub{font-size:.94rem;line-height:1.95;margin-bottom:18px;color:#e6c9d1}
+.sec-title{font-size:1.4rem}
+.sec-sub{font-size:.9rem;line-height:1.95}
+.intro-title{font-size:2.15rem!important;line-height:1.3}
+.cover-names{font-size:1.5rem}
+.saved{font-size:.8rem}
+.g-sub,.maker label,.vault .hint{font-size:.84rem}
+.q-q{font-size:.95rem}
+.q-opt{font-size:.9rem;padding:11px 13px}
+.pola figcaption{font-size:.82rem}
+
+/* خلفية: مشهد رومانسي غامق */
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#scene svg{position:absolute;inset:0;width:100%;height:100%}
+#scene .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 20%,transparent 35%,rgba(12,3,8,.72) 100%)}
+#scene .glow1{position:absolute;top:-14%;right:-18%;width:78vw;height:78vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,79,134,.30),transparent 62%);filter:blur(12px)}
+#scene .glow2{position:absolute;bottom:-22%;left:-16%;width:82vw;height:82vw;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,143,176,.20),transparent 64%);filter:blur(14px)}
+.wrap,.w-head,.w-sub,.hello,footer{position:relative;z-index:2}
+
+/* تابات: نخفيها ونعتمد على الناف بار */
+#topbar{padding:10px 14px;gap:12px;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(44,10,22,.92),rgba(44,10,22,.66));border-bottom:1px solid rgba(255,186,208,.14)}
+#tabs{display:none!important}
+.pts{font-size:.84rem;padding:7px 12px;box-shadow:0 0 20px rgba(255,79,134,.22), inset 0 1px 0 rgba(255,255,255,.12)}
+.wlabel{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:1.02rem;color:#ffd9e4;letter-spacing:.01em;flex:1;text-align:left}
+
+/* الناف بار: أسماء كاملة مش مقصوصة */
+#botnav{padding-bottom:calc(6px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(40,9,20,.98),rgba(40,9,20,.88))}
+.bn{font-size:.62rem;padding:9px 1px 11px;gap:5px;line-height:1.25}
+.bn span{display:block;white-space:nowrap;font-family:"Reem Kufi",sans-serif;font-weight:500}
+.bn svg{width:21px;height:21px}
+.bn.on{color:#ff8fb0}
+.bn.on svg{filter:drop-shadow(0 0 8px rgba(255,79,134,.7))}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+
+/* عمق للكروت */
+.cover-card,.calc-card,.count-card,.quote-card,.small-item,.vault,.game,.maker,.hundred,.ask-card,.final,
+.cassette,.cert-wrap,.date-card,.gen,.gate-card,.wish-list .w,.q-opt,.more-photos,.closing .again,.qnext,.tab,.mem{
+  background:
+    linear-gradient(180deg,var(--glass-a),rgba(255,255,255,.015) 42%,rgba(0,0,0,.06) 100%),
+    radial-gradient(130% 90% at 100% 0%,rgba(255,79,134,.17),transparent 58%),
+    rgba(58,14,30,.62)!important;
+  border:1px solid var(--edge)!important;
+  box-shadow:0 20px 48px rgba(0,0,0,.55), 0 3px 10px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.16), inset 0 -1px 0 rgba(0,0,0,.25)!important;
+  backdrop-filter:blur(16px) saturate(1.15);-webkit-backdrop-filter:blur(16px) saturate(1.15);
+  border-radius:12px;
+}
+.small-item .ic{border-radius:14px}
+.game{padding:20px 18px}
+.game h3{font-size:1.16rem}
+.maker h3{font-size:1.16rem!important}
+.vault h3{font-size:1.12rem}
+.hundred{padding:24px 20px}
+.hundred .rt{font-size:1.3rem;line-height:1.85}
+.hundred .rp{font-size:.9rem}
+#h-title,#h-body{font-weight:400}
+.quote-card{padding:34px 24px 26px}
+#quote-text{font-size:1.16rem;line-height:2.05}
+.art-card{border-radius:14px}
+.art-cap p{font-size:.92rem;line-height:2}
+
+/* الشهادة أكبر */
+.cert-wrap{padding:12px}
+#cert{border-radius:8px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.cert-wrap .crow button{padding:13px;font-size:.88rem;border-radius:10px}
+
+/* ---------- ضبط أخير ---------- */
+.world{padding-top:78px}
+.hello{margin:0 auto 14px;font-size:.82rem;color:#ffc2d6;opacity:.95;line-height:1.6;z-index:3}
+.cover-card{margin-top:6px}
+#scene svg{opacity:.85}
+#scene .vig{background:radial-gradient(120% 85% at 50% 12%,transparent 28%,rgba(10,2,6,.82) 100%)}
+#scene .glow1{opacity:.7}
+#botnav{padding-top:2px}
+.bn{padding:10px 1px 12px;font-size:.63rem;gap:4px}
+.bn svg{width:20px;height:20px}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+#topbar{background:linear-gradient(180deg,rgba(38,8,19,.96),rgba(38,8,19,.82))}
+.toast{bottom:118px}
+#tour-next{bottom:120px}
+.w-head{margin-top:2px}
+.sec-head{margin-top:22px}
+
+/* ---------- زرار الأغنية الواضح ---------- */
+.play-hero{display:inline-flex;align-items:center;gap:9px;margin-top:18px;padding:15px 30px;border-radius:999px;
+  font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:1.02rem;color:#2a0912;
+  background:linear-gradient(140deg,#ff8fb0,#ff4f86 60%,#d81f5e);
+  box-shadow:0 14px 34px rgba(255,79,134,.45), inset 0 1px 0 rgba(255,255,255,.5)}
+.play-hero .ph-ic{font-size:.9rem}
+.play-hero.on{background:linear-gradient(140deg,#ffd1de,#ff8fb0);}
+.ph-note{margin:10px 0 0;font-size:.76rem;color:#e6c9d1;opacity:.9}
+
 </style>
 </head>
 <body>
@@ -689,7 +794,8 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
 
 <div id="topbar">
   <span class="pts" aria-live="polite">❤ <b id="pts-num">٠</b> <span style="opacity:.65">نقطة</span></span>
-  <div class="tabs" id="tabs" role="tablist" aria-label="العوالم"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="العوالم" hidden></div>
+  <span class="wlabel" id="wlabel">البداية</span>
 </div>
 
 <main id="app" hidden>
@@ -755,6 +861,8 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
         </svg>
         <div class="art-cap"><p>لو الصبح ليه لون، يبقى اللون اللي إنتي بتصحي بيه. وأنا ببدأ يومي من هناك.</p></div>
       </div>
+      <button class="play-hero" id="play-hero" type="button"><span class="ph-ic">▶</span> شغّلي أغنيتنا</button>
+      <p class="ph-note">أغنية منجايتي نفسها، شغالة هنا كمان.</p>
     </div>
   </section>
 
@@ -810,9 +918,9 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
       </div>
       <div class="vault">
         <h3>خزنة سرية</h3>
-        <p class="hint">الكود هو يوم أول مرة شوفنا بعض: ٧ / ١٠ (اكتبيه ٤ أرقام)</p>
+        <p class="hint">الكود هو تاريخ أول مرة شوفنا بعض بعينينا — يوم وشهر، من غير أي حاجة تانية. اكتبيه ٤ أرقام.</p>
         <div class="row">
-          <input id="vault-code" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="كود الخزنة">
+          <input id="vault-code" inputmode="numeric" maxlength="4" placeholder="٠٠٠٠" aria-label="كود الخزنة">
           <button id="vault-go" type="button">افتحي</button>
         </div>
         <p class="pz-msg" id="vault-msg"></p>
@@ -1652,6 +1760,7 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
       var s = el(w.id); if (s) s.classList.toggle("on", k === idx);
     });
     [].slice.call(document.querySelectorAll("#tabs .tab")).forEach(function(b, k){ b.classList.toggle("on", k === idx); });
+    var wl = el("wlabel"); if (wl) wl.textContent = WORLDS[idx].t;
     [].slice.call(document.querySelectorAll("#botnav .bn")).forEach(function(b, k){
       b.classList.toggle("on", k === idx);
       b.classList.add("done");
@@ -1958,6 +2067,13 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
         EMO.forEach(function(e){ cards.push({ e: e, key: e }, { e: e, key: e }); });
       }
       cards.sort(function(){ return Math.random() - 0.5; });
+      for (var pass = 0; pass < 40; pass++){
+        var bad = -1;
+        for (var q = 1; q < cards.length; q++){ if (cards[q].key === cards[q - 1].key){ bad = q; break; } }
+        if (bad < 0) break;
+        var sw = Math.floor(Math.random() * cards.length);
+        var tmp = cards[bad]; cards[bad] = cards[sw]; cards[sw] = tmp;
+      }
       grid.innerHTML = "";
       cards.forEach(function(c){
         var b = document.createElement("button");
@@ -2185,50 +2301,63 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
     var cv = el("cert");
     if (!cv || !cv.getContext) return;
     function draw(){
+      var W = cv.width = 1100, H = cv.height = 760;
       var ctx = cv.getContext("2d");
-      var W = cv.width, H = cv.height;
       var g = ctx.createLinearGradient(0, 0, W, H);
-      g.addColorStop(0, "#fffdf7"); g.addColorStop(1, "#f7ecdb");
+      g.addColorStop(0, "#fffdf7"); g.addColorStop(0.55, "#fdf4e6"); g.addColorStop(1, "#f7e7d2");
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "rgba(209,96,63,.55)"; ctx.lineWidth = 3;
-      ctx.strokeRect(24, 24, W - 48, H - 48);
-      ctx.strokeStyle = "rgba(124,58,82,.28)"; ctx.lineWidth = 1;
-      ctx.strokeRect(38, 38, W - 76, H - 76);
+      // إطار مزدوج
+      ctx.strokeStyle = "#c9a24a"; ctx.lineWidth = 0;
+      ctx.strokeStyle = "rgba(122,36,54,.55)"; ctx.lineWidth = 6; ctx.strokeRect(34, 34, W - 68, H - 68);
+      ctx.strokeStyle = "rgba(122,36,54,.22)"; ctx.lineWidth = 1.5; ctx.strokeRect(52, 52, W - 104, H - 104);
+      // زهور الأركان
+      function rose(x, y, r){
+        ctx.save(); ctx.translate(x, y);
+        for (var i = 0; i < 3; i++){
+          ctx.beginPath();
+          ctx.arc(0, 0, r - i * r * 0.26, 0, Math.PI * 2);
+          ctx.fillStyle = ["rgba(255,143,176,.55)", "rgba(216,31,94,.45)", "rgba(122,36,54,.35)"][i];
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      rose(96, 96, 34); rose(W - 96, 96, 34); rose(96, H - 96, 34); rose(W - 96, H - 96, 34);
       ctx.textAlign = "center";
-      ctx.fillStyle = "#7c3a52";
-      ctx.font = '700 20px "Kufam", sans-serif';
-      ctx.fillText("شهادة حب", W / 2, 112);
+      ctx.fillStyle = "#7a2436";
+      ctx.font = '700 26px "Reem Kufi", sans-serif';
+      ctx.fillText("شهادة حب", W / 2, 158);
       ctx.fillStyle = "#2c2a25";
-      ctx.font = '700 44px "Reem Kufi", sans-serif';
-      ctx.fillText("ملك  ❤  عبدالله", W / 2, 190);
-      ctx.fillStyle = "#6d6459";
-      ctx.font = '400 22px "Almarai", sans-serif';
+      ctx.font = '700 62px "Reem Kufi", sans-serif';
+      ctx.fillText("ملك  ❤  عبدالله", W / 2, 268);
+      ctx.strokeStyle = "rgba(201,162,74,.75)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(W / 2 - 150, 300); ctx.lineTo(W / 2 + 150, 300); ctx.stroke();
+      ctx.fillStyle = "#5b4a44";
+      ctx.font = '400 28px "Almarai", sans-serif';
       var lines = [
         "بتشهد إن الحب مش كلام بيتقال في يوم،",
         "وإن فيه حد قرر يختارك كل يوم من جديد،",
-        "وإن الدفتر ده كله كان ليكي إنتي بس."
+        "وإن العوالم الثمانية دي كلها كانت ليكي إنتي بس."
       ];
-      lines.forEach(function(t, i){ ctx.fillText(t, W / 2, 258 + i * 40); });
-      ctx.fillStyle = "#d1603f";
-      ctx.font = '700 30px "Reem Kufi", sans-serif';
-      ctx.fillText("٢٧ فبراير", W / 2 - 200, 430);
+      lines.forEach(function(t, i){ ctx.fillText(t, W / 2, 366 + i * 46); });
+      ctx.fillStyle = "#d81f5e";
+      ctx.font = '700 34px "Reem Kufi", sans-serif';
+      ctx.fillText("٢٧ فبراير", W / 2 - 300, 566);
       ctx.fillStyle = "#6d6459";
-      ctx.font = '400 16px "Almarai", sans-serif';
-      ctx.fillText("بداية الحكاية", W / 2 - 200, 456);
+      ctx.font = '400 20px "Almarai", sans-serif';
+      ctx.fillText("بداية الحكاية", W / 2 - 300, 600);
       ctx.fillStyle = "#2c2a25";
-      ctx.font = '700 26px "Reem Kufi", sans-serif';
-      ctx.fillText("عبدالله", W / 2 + 200, 430);
+      ctx.font = '700 34px "Reem Kufi", sans-serif';
+      ctx.fillText("عبدالله", W / 2 + 300, 566);
       ctx.fillStyle = "#6d6459";
-      ctx.font = '400 16px "Almarai", sans-serif';
-      ctx.fillText("اللي بيحبك", W / 2 + 200, 456);
-      ctx.beginPath();
-      ctx.arc(W / 2, 468, 42, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(209,96,63,.12)"; ctx.fill();
-      ctx.strokeStyle = "rgba(209,96,63,.55)"; ctx.lineWidth = 2; ctx.stroke();
-      ctx.fillStyle = "#d1603f"; ctx.font = '700 34px "Reem Kufi", sans-serif';
-      ctx.fillText("♥", W / 2, 481);
-      ctx.fillStyle = "#9b9184"; ctx.font = '400 15px "Almarai", sans-serif';
-      ctx.fillText("شهادة صادرة من القلب، ومالهاش تاريخ انتهاء", W / 2, 548);
+      ctx.font = '400 20px "Almarai", sans-serif';
+      ctx.fillText("اللي بيحبك", W / 2 + 300, 600);
+      ctx.beginPath(); ctx.arc(W / 2, 600, 58, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(216,31,94,.10)"; ctx.fill();
+      ctx.strokeStyle = "rgba(122,36,54,.55)"; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = "#d81f5e"; ctx.font = '700 46px "Reem Kufi", sans-serif';
+      ctx.fillText("♥", W / 2, 616);
+      ctx.fillStyle = "#9b8a84"; ctx.font = '400 18px "Almarai", sans-serif';
+      ctx.fillText("شهادة صادرة من القلب، ومالهاش تاريخ انتهاء", W / 2, 692);
     }
     function ready(){ if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw); else draw(); }
     ready();
@@ -2259,6 +2388,21 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
     setupMaker();
     setupLanterns();
     setupCert();
+    // زرار الأغنية الظاهر
+    var ph = el("play-hero"), au = el("audio");
+    if (ph && au){
+      ph.addEventListener("click", function(){
+        if (au.paused){
+          au.play().then(function(){ ph.classList.add("on"); ph.querySelector(".ph-ic").textContent = "❚❚"; ph.lastChild.textContent = " وقّفي الأغنية"; })
+            .catch(function(){ toast("المتصفح منع التشغيل — دوسي تاني"); });
+        } else {
+          au.pause(); ph.classList.remove("on"); ph.querySelector(".ph-ic").textContent = "▶"; ph.lastChild.textContent = " شغّلي أغنيتنا";
+        }
+      });
+      au.addEventListener("play", function(){ ph.classList.add("on"); });
+      au.addEventListener("pause", function(){ ph.classList.remove("on"); });
+    }
+    setupScene();
     setupBows();
     var tb = el("topbar"), bn = el("botnav");
     if (tb) tb.classList.add("on");
@@ -2268,6 +2412,41 @@ h3 .bow,.vault h3 .bow,.maker h3 .bow{font-size:.95rem;margin-left:4px}
     if (read("dftr_vault") === "1") addPts(15, "vault");
     if (read("dftr_puzzle") === "1") addPts(15, "puzzle");
     if (read("dftr_answer") === "yes") addPts(50, "yes");
+  }
+
+  /* ---------------- مشهد خلفي ---------------- */
+  function setupScene(){
+    if (el("scene")) return;
+    var d = document.createElement("div");
+    d.id = "scene";
+    d.innerHTML =
+      '<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="scSky" x1="0" y1="0" x2="0" y2="1">' +
+            '<stop offset="0%" stop-color="#3d0f22"/><stop offset="45%" stop-color="#2a0916"/><stop offset="100%" stop-color="#170409"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="scMoon" cx="50%" cy="50%" r="50%">' +
+            '<stop offset="0%" stop-color="#ffe9f1"/><stop offset="60%" stop-color="#ffc2d6"/><stop offset="100%" stop-color="#ff8fb0" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '<linearGradient id="scHill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4a1426"/><stop offset="100%" stop-color="#25070f"/></linearGradient>' +
+          '<linearGradient id="scHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#380f1f"/><stop offset="100%" stop-color="#1c0509"/></linearGradient>' +
+        '</defs>' +
+        '<rect width="390" height="844" fill="url(#scSky)"/>' +
+        '<circle cx="300" cy="150" r="120" fill="url(#scMoon)" opacity=".5"/>' +
+        '<circle cx="300" cy="150" r="34" fill="#ffeef4" opacity=".92"/>' +
+        '<g fill="#fff" opacity=".55">' +
+          '<circle cx="60" cy="90" r="1.4"/><circle cx="120" cy="58" r="1.1"/><circle cx="196" cy="120" r="1.3"/>' +
+          '<circle cx="250" cy="60" r="1"/><circle cx="330" cy="230" r="1.2"/><circle cx="40" cy="200" r="1.1"/>' +
+          '<circle cx="150" cy="260" r="1"/><circle cx="356" cy="330" r="1.2"/><circle cx="86" cy="330" r="1"/>' +
+        '</g>' +
+        '<path d="M0 640 Q 90 590 200 626 T 390 600 L390 844 L0 844 Z" fill="url(#scHill1)"/>' +
+        '<path d="M0 700 Q 120 660 240 690 T 390 676 L390 844 L0 844 Z" fill="url(#scHill2)"/>' +
+        '<g fill="#ff8fb0" opacity=".30">' +
+          '<path d="M96 560 q7 -7 14 0 q-7 5 -14 0"/><path d="M120 548 q6 -6 12 0 q-6 4 -12 0"/>' +
+          '<path d="M268 588 q6 -6 12 0 q-6 4 -12 0"/>' +
+        '</g>' +
+      '</svg><div class="glow1"></div><div class="glow2"></div><div class="vig"></div>';
+    document.body.insertBefore(d, document.body.firstChild);
   }
 
   /* ---------------- bows ---------------- */
