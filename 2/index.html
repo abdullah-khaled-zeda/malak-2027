@@ -820,6 +820,38 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
 .w-title{text-shadow:0 2px 14px rgba(10,2,6,.85),0 0 30px rgba(10,2,6,.6)}
 .sec-title{text-shadow:0 2px 12px rgba(10,2,6,.7)}
 
+/* ---------- ترتيب: مفيش تداخل ولا قص ---------- */
+.world{padding-top:96px!important}
+.hello{margin:0 auto 22px!important;line-height:1.8!important}
+.cover-card{padding:26px 22px 24px!important;margin-top:4px}
+.intro-title{font-size:1.72rem!important;line-height:1.75!important;padding:0 4px;overflow-wrap:break-word;word-break:normal}
+.cover-names{font-size:1.34rem!important}
+.wrap{padding-left:22px!important;padding-right:22px!important}
+.w-head,.w-sub{padding-left:22px;padding-right:22px}
+#flipcount,.flip-count{position:relative;z-index:4;display:block;margin:10px 0 16px!important;font-size:.84rem!important;
+  color:#ffc2d6!important;line-height:1.8}
+.reasons{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.flip{height:140px!important}
+.flip .front{background:linear-gradient(165deg,#4d1328,#340d1c)!important;border:1px solid rgba(255,186,208,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 24px rgba(0,0,0,.45)}
+.flip .back{background:linear-gradient(160deg,#fff4ea,#fbe3d4)!important;border:1px solid rgba(0,0,0,.12);
+  box-shadow:0 12px 26px rgba(0,0,0,.4)}
+.flip .front .t{color:#ffe3ec!important}
+.flip .front .n{color:#ff8fb0!important}
+.flip .front .tap{color:#ffb3cc!important}
+.flip .back p{color:#4a2a2c!important;font-size:.85rem}
+#scene .glow1{opacity:.25}
+#scene .glow2{opacity:.3}
+.w-title,.sec-title,.intro-title,.cover-names,h1,h2,h3{overflow-wrap:break-word;word-break:normal;hyphens:none}
+
+/* ---------- الفيونكة مش فوق العنوان ---------- */
+.w-head{display:flex;align-items:center;gap:8px}
+.w-head .bow{display:none!important}
+.w-title{position:relative;z-index:7}
+.w-no{position:relative;z-index:7}
+.hello{margin-bottom:26px!important}
+.cover-card{margin-top:10px!important}
+
 </style>
 </head>
 <body>
@@ -2470,8 +2502,8 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
           '<linearGradient id="scHill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#380f1f"/><stop offset="100%" stop-color="#1c0509"/></linearGradient>' +
         '</defs>' +
         '<rect width="390" height="844" fill="url(#scSky)"/>' +
-        '<circle cx="318" cy="232" r="104" fill="url(#scMoon)" opacity=".32"/>' +
-        '<circle cx="318" cy="232" r="26" fill="#ffeef4" opacity=".55"/>' +
+        '' +
+        '' +
         '<g fill="#fff" opacity=".55">' +
           '<circle cx="60" cy="90" r="1.4"/><circle cx="120" cy="58" r="1.1"/><circle cx="196" cy="120" r="1.3"/>' +
           '<circle cx="250" cy="60" r="1"/><circle cx="330" cy="230" r="1.2"/><circle cx="40" cy="200" r="1.1"/>' +
