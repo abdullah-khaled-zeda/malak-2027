@@ -785,6 +785,25 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .play-hero.on{background:linear-gradient(140deg,#ffd1de,#ff8fb0);}
 .ph-note{margin:10px 0 0;font-size:.76rem;color:#e6c9d1;opacity:.9}
 
+/* ---------- إصلاح العربي: الكروت المقلوبة والعناوين ---------- */
+.flip{perspective:900px}
+.flip .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;direction:rtl;unicode-bidi:isolate;
+  text-align:center;padding:12px;border-radius:12px}
+.flip .front{transform:rotateY(0deg)}
+.flip .back{transform:rotateY(180deg)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip .front .t,.flip .back p{direction:rtl;unicode-bidi:isolate;writing-mode:horizontal-tb}
+h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
+  line-height:1.6!important;overflow:visible!important;padding-bottom:.08em;direction:rtl;unicode-bidi:isolate}
+.intro-title{font-size:1.9rem!important}
+.cover-card{overflow:visible!important}
+.cover-names{line-height:1.7!important}
+.hundred .rt{line-height:1.75!important}
+.final p,.letter .ln{line-height:2.05!important;direction:rtl;unicode-bidi:isolate}
+.ask-q,.art-cap p,.sec-sub,.w-sub{direction:rtl;unicode-bidi:isolate}
+
 </style>
 </head>
 <body>
@@ -2399,6 +2418,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
           au.pause(); ph.classList.remove("on"); ph.querySelector(".ph-ic").textContent = "▶"; ph.lastChild.textContent = " شغّلي أغنيتنا";
         }
       });
+      au.loop = true;
+      // محاولة تشغيل تلقائي أول ما تدخل (لو المتصفح سمح)
+      setTimeout(function(){ var pr = au.play(); if (pr && pr.catch) pr.catch(function(){}); }, 900);
       au.addEventListener("play", function(){ ph.classList.add("on"); });
       au.addEventListener("pause", function(){ ph.classList.remove("on"); });
     }
