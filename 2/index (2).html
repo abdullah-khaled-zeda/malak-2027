@@ -785,6 +785,33 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 .play-hero.on{background:linear-gradient(140deg,#ffd1de,#ff8fb0);}
 .ph-note{margin:10px 0 0;font-size:.76rem;color:#e6c9d1;opacity:.9}
 
+/* ---------- إصلاح العربي: الكروت المقلوبة والعناوين ---------- */
+.flip{perspective:900px}
+.flip .flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s ease}
+.flip .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;direction:rtl;unicode-bidi:isolate;
+  text-align:center;padding:12px;border-radius:12px}
+.flip .front{transform:rotateY(0deg)}
+.flip .back{transform:rotateY(180deg)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.flip .front .t,.flip .back p{direction:rtl;unicode-bidi:isolate;writing-mode:horizontal-tb}
+h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
+  line-height:1.6!important;overflow:visible!important;padding-bottom:.08em;direction:rtl;unicode-bidi:isolate}
+.intro-title{font-size:1.9rem!important}
+.cover-card{overflow:visible!important}
+.cover-names{line-height:1.7!important}
+.hundred .rt{line-height:1.75!important}
+.final p,.letter .ln{line-height:2.05!important;direction:rtl;unicode-bidi:isolate}
+.ask-q,.art-cap p,.sec-sub,.w-sub{direction:rtl;unicode-bidi:isolate}
+
+/* ---------- منع تفكيك الحروف: صفر letter-spacing ---------- */
+*,*::before,*::after{letter-spacing:normal!important;word-spacing:normal!important;font-kerning:normal}
+.gate-title,.gate-seal,.sec-no,.w-no,.pts,.cd b,.num,.cover-date,.play-hero,.tab,.bn span,.hundred .rn,.vault input{letter-spacing:normal!important}
+.gate-title{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:1.9rem;line-height:1.7}
+.gate-seal{font-family:"Reem Kufi",sans-serif}
+.flip .front .t{font-family:"Reem Kufi",sans-serif;font-weight:600;font-size:1.06rem;line-height:1.7;unicode-bidi:isolate}
+.flip .back p{unicode-bidi:isolate;line-height:1.95}
+
 </style>
 </head>
 <body>
@@ -906,7 +933,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     <div class="wrap">
       <div class="puzzle">
         <div class="sec-head" style="margin-top:26px"><h2 class="sec-title">لغز القلوب</h2></div>
-        <p class="sec-sub">شوفي القلوب اللي بتولّع بالترتيب، ودوسي عليهم بنفس الترتيب.</p>
+        <p class="sec-sub">شوفي القلوب اللي بتولّع ورا بعض، ودوسي عليهم بنفس الحكاية.</p>
         <div class="hseq" id="hseq">
           <button type="button" data-i="0">♥</button>
           <button type="button" data-i="1">♥</button>
@@ -1133,7 +1160,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 
   <footer>
     <div class="hrt">♥</div>
-    <div>الصفحة دي ليكي إنتي بس.</div>
+    <div>الصفحة دي ليكي إنتي… وبس.</div>
   </footer>
 </main>
 
@@ -1142,7 +1169,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
   <div class="gate-card">
     <div class="gate-seal">م</div>
     <h1 class="gate-title">حكايتنا</h1>
-    <p class="gate-sub">ثمانية عوالم صغيرة، ومفتاحهم كلمة واحدة.<br>الكلمة بتتحقق على السيرفر، ومفيش حاجة بتتنزّل قبلها.</p>
+    <p class="gate-sub">ثمانية عوالم، كلهم ليكي إنتي.<br>افتحيهم بكلمة بينا… كلمة تعرفها إنتي وأنا.</p>
     <form id="gate-form" autocomplete="off">
       <div class="field" style="margin-bottom:8px">
         <input id="who" type="text" placeholder="اسمك" aria-label="اسمك" autocomplete="off">
@@ -1153,7 +1180,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       </div>
     </form>
     <p class="gate-err" id="gate-err" role="status"></p>
-    <p class="gate-note">الصور والأغنية مش متخزنين في أي مكان عام.</p>
+    <p class="gate-note">كل حاجة هنا ليكي إنتي… محدش تاني بيشوفها.</p>
   </div>
 </div>
 
@@ -1261,10 +1288,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     errEl.textContent = ""; gateBtn.disabled = true; gateBtn.textContent = "بنفتح…";
     try {
       var t = await login(v);
-      if (!t) { errEl.textContent = "الكلمة مش دي، جرّبي تاني."; passEl.value = ""; passEl.focus(); return; }
+      if (!t) { errEl.textContent = "مش دي يا قلبي… جرّبي تاني."; passEl.value = ""; passEl.focus(); return; }
       setTok(t); passEl.value = "";
       await start();
-    } catch(e) { errEl.textContent = "النت قطع، جرّبي تاني."; }
+    } catch(e) { errEl.textContent = "الدنيا قطعت سلكها شوية… جرّبي تاني."; }
     finally { gateBtn.disabled = false; gateBtn.textContent = "افتحي"; }
   });
 
@@ -1306,7 +1333,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     grid.innerHTML = "";
     if (!state.photos.length){
       var p = document.createElement("p"); p.className = "muted"; p.style.fontSize = ".85rem";
-      p.textContent = "الصور مش راضية تيجي دلوقتي. جرّبي تحديث الصفحة.";
+      p.textContent = "الصور مستخبية شوية… افتحي الصفحه تاني وهتلاقيها.";
       grid.appendChild(p); el("more-photos").style.display = "none"; return;
     }
     if (lazyObs) { lazyObs.disconnect(); lazyObs = null; }
@@ -2245,8 +2272,8 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
     el("mk-copy").addEventListener("click", function(){
       var txt = el("mk-body").innerText;
       if (navigator.clipboard && navigator.clipboard.writeText){
-        navigator.clipboard.writeText(txt).then(function(){ toast("اتنسخت ❤"); }, function(){ toast("مش عارف أنسخها، علّمي عليها بإيدك"); });
-      } else { toast("علّمي على الكلام بإيدك"); }
+        navigator.clipboard.writeText(txt).then(function(){ toast("اتنسخت ❤"); }, function(){ toast("مش عارف أنسخها… خديها بإيدك يا حبيبتي."); });
+      } else { toast("خدي الكلام بإيدك يا قلبي."); }
     });
   }
 
@@ -2370,7 +2397,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
         a.click();
         addPts(15, "cert");
         toast("نزّلت الشهادة ❤");
-      } catch(e){ toast("مش عارف أنزّلها، جرّبي من براوزر تاني"); }
+      } catch(e){ toast("الشهادة محتاجة تتحفظ من إيدك… جرّبي تاني."); }
     });
   }
 
@@ -2394,7 +2421,7 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
       ph.addEventListener("click", function(){
         if (au.paused){
           au.play().then(function(){ ph.classList.add("on"); ph.querySelector(".ph-ic").textContent = "❚❚"; ph.lastChild.textContent = " وقّفي الأغنية"; })
-            .catch(function(){ toast("المتصفح منع التشغيل — دوسي تاني"); });
+            .catch(function(){ toast("محتاجة دوسة منك يا قلبي… دوسي تاني."); });
         } else {
           au.pause(); ph.classList.remove("on"); ph.querySelector(".ph-ic").textContent = "▶"; ph.lastChild.textContent = " شغّلي أغنيتنا";
         }
