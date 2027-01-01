@@ -889,6 +889,19 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
   transition:opacity .22s;direction:rtl;unicode-bidi:isolate}
 .ashiq-line.out{opacity:0}
 
+/* ---------- فيونكة الفاصل ---------- */
+.bow-line svg{width:26px;height:auto;opacity:.85}
+.bow-line{color:transparent}
+
+/* ---------- نص الكروت المولّدة: خط النص العادي ---------- */
+.poem p,.thanks p,.letter-box p,.whisper-out,.ashiq-line,#ashq-line,.hundred .rt,.hundred .rp,#quote-text,#gen-line{
+  font-family:"Almarai",system-ui,sans-serif!important;font-weight:400!important;unicode-bidi:normal!important;
+  direction:rtl!important;line-height:2.15!important;letter-spacing:normal!important;word-spacing:normal!important;
+  font-feature-settings:normal;font-variant-ligatures:normal;text-rendering:optimizeLegibility}
+.poem p,.thanks p,.letter-box p{font-size:.97rem!important}
+.whisper-out,.ashiq-line{font-size:1rem!important}
+#quote-text{font-size:1.06rem!important}
+
 </style>
 </head>
 <body>
@@ -2693,7 +2706,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
 
 
   /* ---------- أسماء الدلع ---------- */
-  var NICK = ["بطابيطو", "منجايتي", "لولو", "ملوكتي", "بنتي", "كتكوتي", "شطوره", "ام عشق", "بطابيطو السكر", "نور عين بابا"];
+  var NICK = ["بطابيطو", "منجايتي", "لولو", "ملوكتي", "بنتي", "كتكوتي", "شطوره", "ام عشق", "بطابيطو السكر", "نور عين بابا", "نونتي"];
   function nick(){ return NICK[Math.floor(Math.random() * NICK.length)]; }
   function withNick(t){ return t + " يا " + nick(); }
   var MORE_LETTERS = [
@@ -2708,6 +2721,7 @@ h1,h2,h3,.w-title,.sec-title,.intro-title,.cover-names,.rt,.q-q,.game h3{
     "بطابيطو السكر، إنتي حلاوة اليوم كله، وأنا مدمن.",
     "نور عين بابا، الدنيا بقت منورة من يوم ما دخلتي حياتي، وأنا مش عايز النور ده يطفي أبدًا.",
     "نور عين بابا، أنا بحبك حب هادي وثابت، ومش محتاج دليل.",
+    "نونتي، إنتي الحتة الحلوة في يومي، وأنا بحبك من غير أي شرط.",
     "بطابيطو، لو الحب بيتقاس بالثواني، أنا بحبك من أول ثانية.",
     "منجايتي، أنا مش بحبك عشان حاجة، بحبك وخلاص، وده أصعب حاجة تتشرح.",
     "لولو، قلبك الكبير ده هو اللي خلاني أطمن إن في حد في الدنيا دي بيحب بجد.",
